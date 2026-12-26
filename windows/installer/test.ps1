@@ -18,6 +18,14 @@ Add-Type -Namespace Win -Name User -MemberDefinition @'
 [StructLayout(LayoutKind.Sequential)] public struct Rect { public int Left, Top, Right, Bottom; }
 [DllImport("user32")] public static extern bool GetWindowRect(IntPtr h, out Rect r);
 [DllImport("user32")] public static extern int GetSystemMetrics(int i);
+// The usual processor times are counted in steps of 16 ms and miss work as short as DeskMate's. Cycles are exact.
+[DllImport("kernel32")] static extern bool QueryProcessCycleTime(IntPtr process, out ulong cycles);
+public static double Cycles(System.Diagnostics.Process p) { ulong c; if (!QueryProcessCycleTime(p.Handle, out c)) throw new System.ComponentModel.Win32Exception(); return c; }
+public static double CyclesPerSecond() {
+    var me = System.Diagnostics.Process.GetCurrentProcess(); var w = System.Diagnostics.Stopwatch.StartNew(); double before = Cycles(me);
+    while (w.ElapsedMilliseconds < 1000) { }
+    return (Cycles(me) - before) / w.Elapsed.TotalSeconds;
+}
 // DEVMODEW, of which only the size of the picture matters here.
 [DllImport("user32", CharSet = CharSet.Unicode)] static extern bool EnumDisplaySettingsW(string device, int mode, byte[] m);
 [DllImport("user32", CharSet = CharSet.Unicode)] static extern int ChangeDisplaySettingsW(byte[] m, uint flags);
@@ -65,9 +73,9 @@ Check ((Panel) -eq 0 -and -not $p.HasExited -and (Character) -ne 0) 'closing the
 
 "Everyday use for $Seconds seconds"
 Start-Sleep 30                                  # the look for updates and .NET's compiling are over by then
-$p.Refresh(); $cpu = $p.TotalProcessorTime; $handles = $p.HandleCount
+$p.Refresh(); $cpu = [Win.User]::Cycles($p); $handles = $p.HandleCount
 Start-Sleep $Seconds; $p.Refresh()
-$load = ($p.TotalProcessorTime - $cpu).TotalSeconds / $Seconds * 100
+$load = ([Win.User]::Cycles($p) - $cpu) / $Seconds / [Win.User]::CyclesPerSecond() * 100
 "  info  {0:N1} % of one processor core, {1:N0} MB private memory, {2:N0} MB working set, {3} handles (before: {4})" -f $load, ($p.PrivateMemorySize64 / 1MB), ($p.WorkingSet64 / 1MB), $p.HandleCount, $handles
 Check ($load -lt 25) 'it is easy on the processor'
 Check ($p.PrivateMemorySize64 -lt 400MB) 'it is easy on the memory'
@@ -92,7 +100,7 @@ if ($answer -ne 0) { "  info  this display cannot change its resolution ($answer
 else {
     Start-Sleep 6; $r = [Win.User+Rect]::new(); [Win.User]::GetWindowRect((Character), [ref]$r) | Out-Null
     "  info  $($old -join ' x ') became $($new -join ' x '), the character is at $($r.Left), $($r.Top) to $($r.Right), $($r.Bottom)"
-    Check (($r.Left + $r.Right) / 2 -ge 0 -and ($r.Left + $r.Right) / 2 -le $new[0] -and $r.Bottom -gt $new[1] / 2 -and $r.Top -lt $new[1]) 'the character is still on the screen'
+    Check (($r.Left + $r.Right) / 2 -ge 0 -and ($r.Left + $r.Right) / 2 -le $new[0] -and $r.Bottom -gt 100 -and $r.Bottom -le $new[1] + 20) 'the character is still on the screen'       # on the taskbar or on a window
     Shot 'resolution'; [Win.User]::Resolution($old[0], $old[1]) | Out-Null; Start-Sleep 3
 }
 
