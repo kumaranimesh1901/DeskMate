@@ -7,6 +7,10 @@ $folder = "$env:LOCALAPPDATA\Programs\DeskMate"; $exe = "$folder\DeskMate.exe"; 
 $run = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
 $uninstall = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{5B0C3F7E-6E0B-4C57-9B1C-3B1E0A6D9F42}_is1'
 
+trap {
+    if (Test-Path "$data\last-crash.txt") { 'DeskMate''s own report:'; Get-Content "$data\last-crash.txt" -TotalCount 40 }
+    Shot 'failure'; Write-Host $_; exit 1
+}
 function Check($ok, $what) { if ($ok) { "  ok    $what" } else { throw "FAILED: $what" } }
 function Running { @(Get-Process DeskMate -ErrorAction SilentlyContinue) }
 function WaitFor([scriptblock]$f, $what, $limit = 30) { for ($i = 0; $i -lt $limit * 4; $i++) { if (& $f) { "  ok    $what"; return }; Start-Sleep -Milliseconds 250 }; throw "FAILED: $what" }
@@ -27,11 +31,12 @@ Check ((Get-ItemProperty $uninstall).DisplayName -like 'DeskMate*') 'it is in th
 Check ((Running).Count -eq 0) 'a silent installation starts nothing'
 
 "First start"
+(New-Object -ComObject Shell.Application).MinimizeAll(); Start-Sleep 1
 $watch = [Diagnostics.Stopwatch]::StartNew()
 $p = Start-Process $exe -PassThru
 WaitFor { $p.Refresh(); $p.MainWindowHandle -ne 0 } 'the panel opens the first time'
 "  info  the panel was there after $($watch.ElapsedMilliseconds) ms"
-Start-Sleep 4; Shot 'first-start'
+Start-Sleep 4; Check (-not (Test-Path "$data\last-crash.txt")) 'nothing crashed'; Shot 'first-start'
 Start-Process $exe -Wait; Start-Sleep 1
 Check ((Running).Count -eq 1) 'a second start does not open a second DeskMate'
 $p.CloseMainWindow() | Out-Null; Start-Sleep 2; $p.Refresh()
