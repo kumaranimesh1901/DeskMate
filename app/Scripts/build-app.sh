@@ -14,15 +14,15 @@ rm -rf "$app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cp "$bin" "$app/Contents/MacOS/DeskMate"
 cp Config/Info.plist "$app/Contents/Info.plist"
-cp Config/AppIcon.icns "$app/Contents/Resources/"
+cp Config/AppIcon.icns Config/container-migration.plist "$app/Contents/Resources/"
 cp -R Resources/Characters Resources/Wardrobe Resources/Sounds "$app/Contents/Resources/"
 printf 'APPL????' > "$app/Contents/PkgInfo"
 xattr -cr "$app"
 
 if [ -n "${SIGN_IDENTITY:-}" ]; then
-  codesign --force --options runtime --timestamp --sign "$SIGN_IDENTITY" "$app"
+  codesign --force --options runtime --entitlements Config/DeskMate.entitlements --timestamp --sign "$SIGN_IDENTITY" "$app"
 else
-  codesign --force --options runtime --sign - "$app"
+  codesign --force --options runtime --entitlements Config/DeskMate.entitlements --sign - "$app"
 fi
 codesign --verify --strict "$app"
 echo "Built $app"

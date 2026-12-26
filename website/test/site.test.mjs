@@ -27,6 +27,13 @@ for (const [name, html] of pages) {
     for (const [img] of html.matchAll(/<img [^>]*>/g)) assert.match(img, / alt="/);
   });
 }
+test('security headers are complete and allow no inline or foreign code', () => {
+  const h = readFileSync(join(dist, '_headers'), 'utf8').split('\n/assets')[0], csp = /Content-Security-Policy: (.*)/.exec(h)[1];
+  for (const part of ["default-src 'none'", "script-src 'self'", "style-src 'self'", "base-uri 'none'", "form-action 'none'", "frame-ancestors 'none'"]) assert.ok(csp.split('; ').includes(part), part);
+  assert.doesNotMatch(csp, /unsafe-|\*/);
+  assert.match(h, /Strict-Transport-Security: max-age=(\d{8,})/); assert.match(h, /X-Content-Type-Options: nosniff/); assert.match(h, /X-Frame-Options: DENY/); assert.match(h, /Referrer-Policy: strict-origin/);
+});
+for (const [name, html] of pages) test(`${name}: outside links use https`, () => assert.doesNotMatch(html, /(?:href|src)="(?:http:|\/\/|javascript:|data:)/));
 test('no keys or tokens in the published files', () => {
   for (const f of all(dist).filter((x) => /\.(html|js|json|txt|css)$/.test(x))) assert.doesNotMatch(readFileSync(f, 'utf8'), /sk-ant-|sk-proj-|ghp_|github_pat_|gho_|BEGIN [A-Z ]*PRIVATE KEY/, f);
 });

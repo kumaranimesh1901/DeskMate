@@ -37,6 +37,10 @@ test('Open Anyway is explained only when it is needed', () => {
 test('release notes cannot inject HTML', () => {
   assert.equal(notesHTML('# A\n- **b** <img src=x onerror=y>'), '<h4>A</h4><ul><li><strong>b</strong> &lt;img src=x onerror=y&gt;</li></ul>');
 });
+test('versions before the last security fix are listed without a download', () => {
+  const html = previous(normalize([release('1.0.0'), release('1.0.1'), release('1.1.0')], repo), '1.0.1');
+  assert.doesNotMatch(html, /href="[^"]*DeskMate-1\.0\.0\.dmg/); assert.match(html, /no longer offered/); assert.match(html, /href="[^"]*DeskMate-1\.0\.1\.dmg/);
+});
 test('previous releases leave out the latest', () => {
   const html = previous(normalize([release('1.0.0'), release('1.1.0')], repo));
   assert.match(html, /DeskMate-1\.0\.0\.dmg/); assert.doesNotMatch(html, /1\.1\.0/);

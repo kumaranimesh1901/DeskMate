@@ -128,11 +128,12 @@ export function latestNotes(releases) {
   return `<h3>${esc(r.version)} <small>${esc(longDate(r.date))}</small></h3>${notesHTML(r.notes)}<p><a href="${esc(r.page)}" rel="noopener">View on GitHub</a></p>`;
 }
 
-export function previous(releases) {
+/** Versions before the last security fix stay in the list, but are no longer offered for download. */
+export function previous(releases, oldest = '0') {
   const old = (releases ?? []).slice(1);
   if (!old.length) return '<p>There are no earlier versions yet.</p>';
   return old.map((r) => `<details class="old"><summary><strong>${esc(r.version)}</strong> <span>${esc(longDate(r.date))}</span> <span>${fileSize(r.file.size)}</span>${r.file.downloads === null ? '' : ` <span>${plural(r.file.downloads)}</span>`}</summary>
-<div>${notesHTML(r.notes)}<p class="only-mac"><a href="${esc(r.file.url)}">Download ${esc(r.file.name)} (${esc(r.version)})</a></p>${r.file.sha256 ? `<p class="hash">SHA-256 <code>${esc(r.file.sha256)}</code></p>` : ''}</div></details>`).join('');
+<div>${notesHTML(r.notes)}${compareVersions(r.version, oldest) < 0 ? '<p>This version is no longer offered, because newer ones fix security problems.</p>' : `<p class="only-mac"><a href="${esc(r.file.url)}">Download ${esc(r.file.name)} (${esc(r.version)})</a></p>`}${r.file.sha256 ? `<p class="hash">SHA-256 <code>${esc(r.file.sha256)}</code></p>` : ''}</div></details>`).join('');
 }
 
 /** Fills every [data-release] slot. */
@@ -142,5 +143,5 @@ export const slots = {
   install: (r) => installSteps(r),
   checksum: (r) => checksum(r),
   notes: (r) => latestNotes(r),
-  previous: (r) => previous(r),
+  previous: (r, repo, d) => previous(r, d.oldestSafeVersion),
 };

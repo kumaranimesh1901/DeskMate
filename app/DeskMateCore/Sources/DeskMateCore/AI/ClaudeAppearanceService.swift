@@ -6,6 +6,7 @@ import FoundationNetworking
 /// Asks Claude to describe hairstyle, clothes and colours. Optional; the photo leaves the Mac only when this is on.
 /// Swift has no official Anthropic SDK, so this talks to the Messages API directly.
 public struct ClaudeAppearanceService: Sendable {
+    static let host = "api.anthropic.com"
     let transport: HTTPTransport, key: String, model: String
     public init(transport: HTTPTransport, key: String, model: String) { self.transport = transport; self.key = key; self.model = model }
 
@@ -39,7 +40,7 @@ public struct ClaudeAppearanceService: Sendable {
     }()
 
     func request(jpeg: Data) throws -> URLRequest {
-        var r = URLRequest(url: URL(string: "https://api.anthropic.com/v1/messages")!, timeoutInterval: 120)
+        var r = URLRequest(url: URL(string: "https://\(Self.host)/v1/messages")!, timeoutInterval: 120)
         r.httpMethod = "POST"
         r.setValue("application/json", forHTTPHeaderField: "content-type")
         r.setValue(key, forHTTPHeaderField: "x-api-key")
