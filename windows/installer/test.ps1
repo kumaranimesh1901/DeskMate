@@ -17,6 +17,9 @@ Add-Type -Namespace Win -Name User -MemberDefinition @'
 [DllImport("user32")] public static extern bool IsWindowVisible(IntPtr h);
 [StructLayout(LayoutKind.Sequential)] public struct Rect { public int Left, Top, Right, Bottom; }
 [DllImport("user32")] public static extern bool GetWindowRect(IntPtr h, out Rect r);
+[DllImport("user32")] static extern bool SetCursorPos(int x, int y);
+[DllImport("user32")] static extern void mouse_event(uint flags, int x, int y, uint data, IntPtr extra);
+public static void Click(int x, int y) { SetCursorPos(x, y); System.Threading.Thread.Sleep(100); mouse_event(2, 0, 0, 0, IntPtr.Zero); mouse_event(4, 0, 0, 0, IntPtr.Zero); }
 [DllImport("user32")] public static extern int GetSystemMetrics(int i);
 // The usual processor times are counted in steps of 16 ms and miss work as short as DeskMate's. Cycles are exact.
 [DllImport("kernel32")] static extern bool QueryProcessCycleTime(IntPtr process, out ulong cycles);
@@ -88,6 +91,9 @@ Add-Type -AssemblyName System.Windows.Forms; $f = [System.Windows.Forms.Form]::n
 $f.Add_Shown({ $f.Activate() }); [System.Windows.Forms.Application]::Run($f)
 '@
 $null = $film.Handle
+WaitFor { [Win.User]::FindWindow([NullString]::Value, 'Film') -ne 0 } 'the film starts'
+# Windows doesn't let every program put itself in front. A click does.
+Start-Sleep 1; [Win.User]::Click(200, 60)
 WaitFor { -not [Win.User]::IsWindowVisible((Character)) } 'the character leaves while something fills the screen'
 Stop-Process $film
 WaitFor { [Win.User]::IsWindowVisible((Character)) } 'and comes back afterwards'
