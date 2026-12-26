@@ -17,6 +17,8 @@ There is nothing to install. The sprite sheets come from `../app/Resources` duri
 | Build command | `npm run build` |
 | Build output directory | `dist` |
 
+If the dashboard only offers Workers, choose **Create application › From Git repository** instead. The settings are the same, except that there is no output directory. The deploy command stays `npx wrangler deploy`, which reads `wrangler.jsonc`.
+
 Every change on `main` is published automatically. For a custom domain, add it in the Pages project and set the environment variable `SITE_URL`, for example `https://example.com`.
 
 ## How downloads stay current

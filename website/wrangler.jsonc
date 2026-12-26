@@ -1,0 +1,8 @@
+{
+  // Used when the website is hosted with Cloudflare Workers instead of Cloudflare Pages. It has no server code, only the files in dist/.
+  "$schema": "https://developers.cloudflare.com/schemas/wrangler/config-schema.json",
+  "name": "deskmate",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": { "directory": "./dist", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" }
+}

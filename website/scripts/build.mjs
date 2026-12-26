@@ -11,12 +11,12 @@ const here = join(dirname(fileURLToPath(import.meta.url)), '..'), dist = join(he
 const config = JSON.parse(await readFile(join(here, 'site.config.json'), 'utf8')), env = process.env;
 
 const repo = env.GITHUB_REPOSITORY || config.repo || '';
-/** SITE_URL is for a custom domain. Otherwise Cloudflare tells the address: https://<build>.<project>.pages.dev */
+/** SITE_URL is for a custom domain. Cloudflare Pages tells the address: https://<build>.<project>.pages.dev. Workers does not. */
 function siteUrl() {
   const own = env.SITE_URL || config.siteUrl;
   if (own) return own.replace(/\/+$/, '');
   const m = /^https:\/\/[^.]+\.([^.]+\.pages\.dev)$/.exec(env.CF_PAGES_URL ?? '');
-  return m ? `https://${m[1]}` : '';
+  return m ? `https://${m[1]}` : env.WORKERS_CI ? config.workersUrl : '';
 }
 async function loadReleases() {
   if (env.RELEASES_FILE) return normalize(JSON.parse(await readFile(env.RELEASES_FILE, 'utf8')), repo);

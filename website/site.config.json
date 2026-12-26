@@ -1,6 +1,7 @@
 {
   "repo": "kumaranimesh1901/DeskMate",
   "siteUrl": "",
+  "workersUrl": "https://deskmate.kumaranimesh1901.workers.dev",
   "defaults": {
     "minimumMacOS": "14.0",
     "architectures": [
