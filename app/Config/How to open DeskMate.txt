@@ -1,0 +1,20 @@
+HOW TO OPEN DESKMATE
+
+DeskMate needs a Mac with Apple Silicon (M1 or newer) and macOS 14 or later.
+
+1. Drag DeskMate onto the Applications folder in this window.
+2. Open DeskMate from your Applications folder.
+3. Your Mac will say it can't verify DeskMate, because the app has not been
+   checked by Apple. Click Done. Do not move it to the Bin or Trash.
+4. Open System Settings > Privacy & Security and scroll down to Security.
+5. Next to the message about DeskMate, click Open Anyway and confirm.
+
+You only do this once per version. After that, DeskMate opens normally.
+
+Only allow it if you downloaded it from the person or website you trust.
+
+To start DeskMate when you log in: click its icon in the menu bar, choose
+Settings, and turn on "Launch at startup".
+
+To remove it: quit DeskMate from its menu bar icon, then move it from
+Applications to the Bin or Trash.

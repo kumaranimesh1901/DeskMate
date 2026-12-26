@@ -1,0 +1,233 @@
+{
+ "annoyed": {
+  "anchorX": 70.0,
+  "anchorY": 5,
+  "columns": 8,
+  "fps": 12,
+  "frames": 18,
+  "height": 228,
+  "loop": true,
+  "name": "annoyed",
+  "width": 140
+ },
+ "dance": {
+  "anchorX": 88.0,
+  "anchorY": 5,
+  "columns": 8,
+  "fps": 16,
+  "frames": 32,
+  "height": 228,
+  "loop": true,
+  "name": "dance",
+  "width": 176
+ },
+ "dragged": {
+  "anchorX": 78.0,
+  "anchorY": 11,
+  "columns": 8,
+  "fps": 14,
+  "frames": 14,
+  "height": 243,
+  "loop": true,
+  "name": "dragged",
+  "width": 156
+ },
+ "eat": {
+  "anchorX": 68.0,
+  "anchorY": 10,
+  "columns": 8,
+  "fps": 10,
+  "frames": 20,
+  "height": 186,
+  "loop": true,
+  "name": "eat",
+  "width": 137
+ },
+ "fall": {
+  "anchorX": 48.0,
+  "anchorY": 2,
+  "columns": 8,
+  "fps": 14,
+  "frames": 8,
+  "height": 211,
+  "loop": true,
+  "name": "fall",
+  "width": 150
+ },
+ "idle": {
+  "anchorX": 70.0,
+  "anchorY": 4,
+  "columns": 8,
+  "fps": 12,
+  "frames": 30,
+  "height": 231,
+  "loop": true,
+  "name": "idle",
+  "width": 141
+ },
+ "interact": {
+  "anchorX": 77.0,
+  "anchorY": 4,
+  "columns": 8,
+  "fps": 14,
+  "frames": 14,
+  "height": 229,
+  "loop": false,
+  "name": "interact",
+  "width": 154
+ },
+ "jump": {
+  "anchorX": 73.0,
+  "anchorY": 4,
+  "columns": 8,
+  "fps": 18,
+  "frames": 13,
+  "height": 232,
+  "loop": false,
+  "name": "jump",
+  "width": 146
+ },
+ "land": {
+  "anchorX": 135.0,
+  "anchorY": 16,
+  "columns": 8,
+  "fps": 13,
+  "frames": 24,
+  "height": 241,
+  "loop": false,
+  "name": "land",
+  "width": 251
+ },
+ "lie_down": {
+  "anchorX": 115.0,
+  "anchorY": 28,
+  "columns": 8,
+  "fps": 14,
+  "frames": 9,
+  "height": 204,
+  "loop": false,
+  "name": "lie_down",
+  "width": 228
+ },
+ "look": {
+  "anchorX": 77.0,
+  "anchorY": 5,
+  "columns": 8,
+  "fps": 0,
+  "frames": 27,
+  "height": 232,
+  "loop": false,
+  "name": "look",
+  "width": 153
+ },
+ "perch": {
+  "anchorX": 74.0,
+  "anchorY": 35,
+  "columns": 8,
+  "fps": 12,
+  "frames": 20,
+  "height": 208,
+  "loop": true,
+  "name": "perch",
+  "width": 148
+ },
+ "read": {
+  "anchorX": 70.0,
+  "anchorY": 10,
+  "columns": 8,
+  "fps": 8,
+  "frames": 20,
+  "height": 186,
+  "loop": true,
+  "name": "read",
+  "width": 140
+ },
+ "run": {
+  "anchorX": 48.0,
+  "anchorY": 7,
+  "columns": 8,
+  "fps": 22,
+  "frames": 12,
+  "height": 230,
+  "loop": true,
+  "name": "run",
+  "width": 137
+ },
+ "sit": {
+  "anchorX": 74.0,
+  "anchorY": 10,
+  "columns": 8,
+  "fps": 10,
+  "frames": 20,
+  "height": 187,
+  "loop": true,
+  "name": "sit",
+  "width": 148
+ },
+ "sit_down": {
+  "anchorX": 69.0,
+  "anchorY": 10,
+  "columns": 8,
+  "fps": 16,
+  "frames": 9,
+  "height": 235,
+  "loop": false,
+  "name": "sit_down",
+  "width": 138
+ },
+ "sleep": {
+  "anchorX": 115.0,
+  "anchorY": 12,
+  "columns": 8,
+  "fps": 6,
+  "frames": 16,
+  "height": 144,
+  "loop": true,
+  "name": "sleep",
+  "width": 225
+ },
+ "turn": {
+  "anchorX": 68.0,
+  "anchorY": 6,
+  "columns": 5,
+  "fps": 20,
+  "frames": 5,
+  "height": 231,
+  "loop": false,
+  "name": "turn",
+  "width": 139
+ },
+ "walk": {
+  "anchorX": 61.0,
+  "anchorY": 9,
+  "columns": 8,
+  "fps": 20,
+  "frames": 16,
+  "height": 233,
+  "loop": true,
+  "name": "walk",
+  "width": 135
+ },
+ "wave": {
+  "anchorX": 69.0,
+  "anchorY": 4,
+  "columns": 8,
+  "fps": 15,
+  "frames": 20,
+  "height": 229,
+  "loop": false,
+  "name": "wave",
+  "width": 150
+ },
+ "work": {
+  "anchorX": 70.0,
+  "anchorY": 7,
+  "columns": 8,
+  "fps": 12,
+  "frames": 16,
+  "height": 182,
+  "loop": true,
+  "name": "work",
+  "width": 141
+ }
+}

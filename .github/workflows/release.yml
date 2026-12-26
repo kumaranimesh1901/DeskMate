@@ -1,0 +1,132 @@
+name: Release
+# Builds, tests and publishes a version. Start it under Actions > Release > Run workflow, or push a tag such as v1.0.1.
+# Needs release-notes/<version>.md. Signing and notarising happen only when the secrets in docs/RELEASING.md exist.
+on:
+  workflow_dispatch:
+    inputs:
+      version: { description: 'Version, for example 1.0.1', required: true, type: string }
+      prerelease: { description: 'Test release: the website does not show it', type: boolean, default: false }
+  push: { tags: ['v[0-9]+.[0-9]+.[0-9]+'] }
+permissions: { contents: read }
+concurrency: { group: release, cancel-in-progress: false }
+env:
+  VERSION: ${{ inputs.version || github.ref_name }}
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 60
+    env: { HAS_CERTIFICATE: "${{ secrets.MACOS_CERTIFICATE_P12 != '' }}" }
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      notarized: ${{ steps.package.outputs.notarized }}
+      minimum: ${{ steps.package.outputs.minimum }}
+      archs: ${{ steps.package.outputs.archs }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - name: Check the version
+        id: version
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          v="${VERSION#v}"
+          [[ "$v" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::Write the version as three numbers, for example 1.0.1"; exit 1; }
+          [ -s "release-notes/$v.md" ] || { echo "::error::release-notes/$v.md is missing. Describe the changes there first."; exit 1; }
+          if gh release view "v$v" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then echo "::error::Version $v is already published."; exit 1; fi
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $v" -c "Set :CFBundleVersion $((GITHUB_RUN_NUMBER + 100))" app/Config/Info.plist
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+      - name: Test
+        working-directory: app/DeskMateCore
+        run: swift test
+      - name: Build
+        working-directory: app
+        run: |
+          xcodebuild -project DeskMate.xcodeproj -scheme DeskMate -configuration Release -destination 'generic/platform=macOS' -derivedDataPath build ARCHS=arm64 CODE_SIGN_IDENTITY=- build > xcodebuild.log || { grep -E 'error:|BUILD' xcodebuild.log; exit 1; }
+      - name: Load the signing certificate
+        if: env.HAS_CERTIFICATE == 'true'
+        env:
+          CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE_P12 }}
+          CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+        run: |
+          keychain="$RUNNER_TEMP/sign.keychain-db"; pass="$(openssl rand -hex 24)"
+          security create-keychain -p "$pass" "$keychain"
+          security set-keychain-settings -lut 7200 "$keychain"
+          security unlock-keychain -p "$pass" "$keychain"
+          printf %s "$CERTIFICATE" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security import "$RUNNER_TEMP/cert.p12" -k "$keychain" -P "$CERTIFICATE_PASSWORD" -T /usr/bin/codesign
+          rm "$RUNNER_TEMP/cert.p12"
+          security set-key-partition-list -S apple-tool:,apple: -s -k "$pass" "$keychain" >/dev/null
+          security list-keychains -d user -s "$keychain" login.keychain-db
+          identity="$(security find-identity -v -p codesigning "$keychain" | sed -n 's/.*"\(Developer ID Application: .*\)"/\1/p' | head -1)"
+          [ -n "$identity" ] || { echo "::error::The certificate is not a Developer ID Application certificate."; exit 1; }
+          echo "SIGN_IDENTITY=$identity" >> "$GITHUB_ENV"
+          if [ -n "$APPLE_ID" ] && [ -n "$APPLE_TEAM_ID" ] && [ -n "$APPLE_APP_PASSWORD" ]; then
+            xcrun notarytool store-credentials deskmate --keychain "$keychain" --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_PASSWORD"
+            { echo "NOTARY_PROFILE=deskmate"; echo "NOTARY_KEYCHAIN=$keychain"; } >> "$GITHUB_ENV"
+          fi
+      - name: Make the installer
+        id: package
+        working-directory: app
+        run: |
+          Scripts/package.sh build/Build/Products/Release/DeskMate.app
+          # "Notarized" is only said when Apple's ticket is really attached to the file.
+          notarized=false; if xcrun stapler validate Download/DeskMate.dmg; then notarized=true; fi
+          app=build/Build/Products/Release/DeskMate.app
+          mkdir "$RUNNER_TEMP/out"
+          cp Download/DeskMate.dmg "$RUNNER_TEMP/out/DeskMate-${VERSION#v}.dmg"
+          (cd "$RUNNER_TEMP/out" && shasum -a 256 *.dmg > "DeskMate-${VERSION#v}.dmg.sha256" && cat *.sha256)
+          {
+            echo "notarized=$notarized"
+            echo "minimum=$(/usr/libexec/PlistBuddy -c 'Print :LSMinimumSystemVersion' "$app/Contents/Info.plist")"
+            echo "archs=$(lipo -archs "$app/Contents/MacOS/DeskMate" | xargs | tr ' ' ',')"
+          } >> "$GITHUB_OUTPUT"
+      - name: Install and open it
+        working-directory: app
+        run: Scripts/smoke-test.sh "$RUNNER_TEMP/out/DeskMate-${VERSION#v}.dmg" "$RUNNER_TEMP/desktop.png"
+      - name: Remove the signing certificate
+        if: always()
+        run: security delete-keychain "$RUNNER_TEMP/sign.keychain-db" 2>/dev/null || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: installer, path: '${{ runner.temp }}/out', if-no-files-found: error, retention-days: 7 }
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with: { name: screenshot, path: '${{ runner.temp }}/desktop.png', if-no-files-found: ignore, retention-days: 7 }
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: { contents: write }
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: v${{ needs.build.outputs.version }}
+      PRERELEASE: ${{ inputs.prerelease || false }}
+      HAS_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK != '' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: installer, path: out }
+      - name: Publish
+        env:
+          NOTARIZED: ${{ needs.build.outputs.notarized }}
+          MINIMUM: ${{ needs.build.outputs.minimum }}
+          ARCHS: ${{ needs.build.outputs.archs }}
+        run: |
+          (cd out && sha256sum -c *.sha256)
+          node scripts/release-body.mjs "${TAG#v}" "out/DeskMate-${TAG#v}.dmg" "$NOTARIZED" "$MINIMUM" "$ARCHS" > body.md
+          # Files first, then visible, so that nobody sees a release without its installer.
+          gh release create "$TAG" out/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "DeskMate ${TAG#v}" --notes-file body.md --draft --prerelease="$PRERELEASE"
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --prerelease="$PRERELEASE"
+      - name: Download it as a visitor
+        run: |
+          url="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/DeskMate-${TAG#v}.dmg"
+          curl -fsSL --retry 5 --retry-all-errors --retry-delay 5 -o check.dmg "$url"
+          cmp check.dmg "out/DeskMate-${TAG#v}.dmg" && echo "The public download is identical to the tested installer."
+      - name: Rebuild the website
+        if: env.HAS_HOOK == 'true' && env.PRERELEASE == 'false'
+        env: { HOOK: '${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}' }
+        run: curl -fsS -X POST "$HOOK" >/dev/null && echo "Cloudflare is rebuilding the website."

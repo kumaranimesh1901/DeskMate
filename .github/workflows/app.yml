@@ -1,0 +1,32 @@
+name: App
+on:
+  push: { branches: [main], paths: ['app/**', '.github/workflows/app.yml'] }
+  pull_request: { paths: ['app/**', '.github/workflows/app.yml'] }
+permissions: { contents: read }
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - name: Test
+        run: swift test
+        working-directory: app/DeskMateCore
+      - name: Build with Xcode and package
+        working-directory: app
+        run: |
+          xcodebuild -project DeskMate.xcodeproj -scheme DeskMate -configuration Release -destination 'generic/platform=macOS' -derivedDataPath build ARCHS=arm64 CODE_SIGN_IDENTITY=- build > xcodebuild.log || { grep -E 'error:|BUILD' xcodebuild.log; exit 1; }
+          Scripts/package.sh build/Build/Products/Release/DeskMate.app
+      - name: Install and open it
+        working-directory: app
+        run: Scripts/smoke-test.sh Download/DeskMate.dmg "$RUNNER_TEMP/desktop.png"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: app-check
+          path: |
+            ${{ runner.temp }}/desktop.png
+            app/xcodebuild.log
+          if-no-files-found: ignore
+          retention-days: 7

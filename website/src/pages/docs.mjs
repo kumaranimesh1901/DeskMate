@@ -1,0 +1,30 @@
+export const page = { path: '/docs/', title: 'Documentation', description: 'How to install and use DeskMate: controls, settings, characters from photos, optional AI services, troubleshooting and removal.' };
+
+const parts = [
+  ['start', 'Getting started', `<p>You need a Mac with Apple Silicon (M1 or newer) and macOS 14 or later.</p>
+<ol><li><a href="/download/">Download DeskMate</a> and follow the <a href="/download/#install">installation steps</a>.</li><li>Open DeskMate from your Applications folder. The control panel opens and a character drops onto your desktop.</li><li>Pick a character in <strong>Characters</strong>.</li></ol>
+<p>You can close the control panel. DeskMate then has no Dock icon and keeps running in the menu bar at the top of your screen.</p>`],
+  ['controls', 'Controls', `<div class="scroll"><table><thead><tr><th>Do this</th><th>To</th></tr></thead><tbody>
+<tr><td>Click the character</td><td>Get a reaction</td></tr><tr><td>Drag it</td><td>Move it. Let go high up and it falls</td></tr><tr><td>Right-click it</td><td>Open its menu: actions, other characters, settings, hide, quit</td></tr><tr><td>Click the menu bar icon</td><td>Open the same menu, even when the character is hidden</td></tr></tbody></table></div>`],
+  ['startup', 'Start with your Mac', `<ol><li>Make sure DeskMate is in your Applications folder.</li><li>Open <strong>Settings</strong> in DeskMate and turn on <strong>Launch at startup</strong>.</li><li>If macOS asks, allow DeskMate in <strong>System Settings › General › Login Items</strong>.</li></ol><p>Your character then appears each time you log in.</p>`],
+  ['behaviour', 'Behaviour and settings', `<p><strong>Behaviour</strong> controls how lively the character is: random activities, how often they happen, how long it rests, how fast it walks, and whether it reacts to your cursor.</p>
+<p><strong>Settings</strong> has size, opacity, sound, speech bubbles, always on top, pause and hide.</p><p>With <strong>Always on top</strong> on, the character stays above other windows and can also appear over full-screen apps. Hide it from the menu bar icon when it is in the way.</p>`],
+  ['photo', 'Make a character from a photo', `<ol><li>Open <strong>Create Your Own</strong> and drop in a JPG, PNG or WEBP photo that shows one person’s face clearly.</li><li>Check the look. Correct the hairstyle, clothes, colours, glasses or beard.</li><li>Choose <strong>Generate Character</strong>.</li><li>Play the animations. Save, change the look or regenerate.</li></ol>
+<p>The result has the person’s colours, hairstyle and type of clothes. It does not copy the face. Use photos of other people only with their permission.</p>`],
+  ['services', 'Optional AI services', `<p>DeskMate makes characters without any online service. Two services can add to that. Both are off by default, and both need an API key from an account of your own.</p>
+<div class="scroll"><table><thead><tr><th>Service</th><th>What it adds</th><th>What it needs</th></tr></thead><tbody><tr><td>Claude</td><td>Recognises hairstyle, clothing type and glasses, which the reading on your Mac can only guess</td><td>An Anthropic API key</td></tr><tr><td>Image model</td><td>A painted portrait beside the character. It is a picture, not an animation</td><td>An OpenAI API key, or the address of a compatible service</td></tr></tbody></table></div>
+<p><strong>What it costs.</strong> The provider charges your account for each photo, at its own prices. DeskMate adds nothing and earns nothing from it.</p>
+<p><strong>What is sent.</strong> The photo and a description of the wanted result go from your Mac straight to the provider. Nothing passes through this website.</p>
+<p>Turn them on in <strong>Settings › Character creation</strong>. Keys are kept in your Mac’s Keychain. If a service fails, DeskMate tells you and continues without it.</p>`],
+  ['trouble', 'Troubleshooting', `<h3>macOS says it can’t verify DeskMate</h3><p>Click <strong>Done</strong>, then open <strong>System Settings › Privacy &amp; Security</strong>, scroll down and click <strong>Open Anyway</strong>. The <a href="/download/#install">installation steps</a> explain why.</p>
+<h3>The app won’t open on my Mac</h3><p>Open the Apple menu and choose <strong>About This Mac</strong>. DeskMate needs an Apple chip (M1 or newer) and macOS 14 or later. It does not run on Intel Macs.</p>
+<h3>I can’t see the character</h3><p>Click the DeskMate icon in the menu bar and choose <strong>Show Character</strong>. If there is no icon, open DeskMate from Applications.</p>
+<h3>Launch at startup turns itself off</h3><p>Move DeskMate to the Applications folder, open it from there, and allow it under <strong>Login Items</strong>.</p>
+<h3>“No face was found”</h3><p>Use a brighter photo that shows the face from the front.</p>`],
+  ['remove', 'Remove DeskMate', `<ol><li>Choose <strong>Quit DeskMate</strong> in its menu.</li><li>Move DeskMate from Applications to the Trash.</li><li>To delete your settings and characters too, open Finder, press <strong>⇧⌘G</strong>, enter <code>~/Library/Application Support/DeskMate</code> and move that folder to the Trash.</li></ol><p>API keys you saved are in Keychain Access. Search for <code>com.deskmate.app</code> there to delete them.</p>`],
+];
+export const body = ({ site }) => {
+  const all = site.repo ? [...parts, ['source', 'Source code', `<p>The code of the app and of this website is on <a href="https://github.com/${site.repo}" rel="noopener">GitHub</a>, with instructions for building it. Report problems <a href="https://github.com/${site.repo}/issues" rel="noopener">there</a> too.</p>`]] : parts;
+  return `<div class="page-head"><div class="wrap"><h1>Documentation</h1><p class="lead">From the first launch to the last detail.</p></div></div>
+<section class="tight"><div class="wrap doc"><nav aria-label="On this page">${all.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}</nav><div class="prose">${all.map(([id, t, h]) => `<section id="${id}"><h2>${t}</h2>${h}</section>`).join('')}</div></div></section><section class="tight"></section>`;
+};

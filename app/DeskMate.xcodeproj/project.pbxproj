@@ -1,0 +1,613 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXAggregateTarget section */
+		C6B7A753073CAB4B969F31EF /* Make Download */ = {
+			isa = PBXAggregateTarget;
+			buildConfigurationList = 5EB6DDA0EBCA16787F1EDD56 /* Build configuration list for PBXAggregateTarget "Make Download" */;
+			buildPhases = (
+				66BC6F17F547CED05CBBFA71 /* Make DeskMate.dmg */,
+			);
+			dependencies = (
+				80D2C1633F573F5ECEBE0253 /* PBXTargetDependency */,
+			);
+			name = "Make Download";
+		};
+/* End PBXAggregateTarget section */
+
+/* Begin PBXBuildFile section */
+		0C4EFE1A244D118F783336CC /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FE263D54082A10D35839A36B /* DashboardView.swift */; };
+		0EBEAE106978852AC03AAD5B /* CharacterGalleryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A277E0006A627E408EEFB91 /* CharacterGalleryView.swift */; };
+		1863C718BFCBBC53EEC9E8C7 /* Wardrobe in Resources */ = {isa = PBXBuildFile; fileRef = E19BBA1498EB9DBC8C04A073 /* Wardrobe */; };
+		1D6B28305A4FF9457B0184A3 /* DesktopInteraction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46511A456E978D6B6FA2CE95 /* DesktopInteraction.swift */; };
+		22287A792D29A365A3B3E0A0 /* PhotoReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = F97FE346F08A8C34EF49502C /* PhotoReader.swift */; };
+		28A021C4CE9D68F05F836EDF /* CharacterMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACA0981EFCA85C12DEE6F016 /* CharacterMenu.swift */; };
+		2C8096BFE5660346E2840E90 /* ActionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCC241ADE69135E19209CCF4 /* ActionsView.swift */; };
+		36CE7451ABD12934B4155FE3 /* DesktopController.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD6FA1894C067F5044D87374 /* DesktopController.swift */; };
+		460D9A69D58C9485F0CAB386 /* DeskMateMain.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62F4EE06BA119E935D43A671 /* DeskMateMain.swift */; };
+		655B1C8F2B197B4F49A684B0 /* CharacterScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA4A44FFEE094536CFFB47EE /* CharacterScene.swift */; };
+		7F02387140DEBE5CD1988E02 /* SpritePreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BDD186E3F2C7A31FE553038 /* SpritePreview.swift */; };
+		8C5AB631241E7D13444D87EC /* SystemServices.swift in Sources */ = {isa = PBXBuildFile; fileRef = 718E07F4FAD2298BD79479AF /* SystemServices.swift */; };
+		91FF80D996CF9AE3F90DFD58 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70C284BCBC95F6B2B2D6505D /* SettingsView.swift */; };
+		9DCB023DBB5D494674E3EB94 /* ScreenManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE3D869198F3AFC324844151 /* ScreenManager.swift */; };
+		A03F79BA854060343FAE5E99 /* AppIcon.icns in Resources */ = {isa = PBXBuildFile; fileRef = 3CB2F56E2A973FE6CBE9A856 /* AppIcon.icns */; };
+		AF75869879EDD234B69BEE9B /* CreationModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4069C7C4AE5C07709360753 /* CreationModel.swift */; };
+		B4AA7584F23FD28A7B1DABFE /* Characters in Resources */ = {isa = PBXBuildFile; fileRef = 298C854F6F173738FDA25245 /* Characters */; };
+		BBF19BF1CA21E23B831CA1CE /* SpriteSheetCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F93CE4E3E01DD138A8E918A /* SpriteSheetCache.swift */; };
+		BEB0B6B9AC5BDE792879F247 /* DeskMateCore in Frameworks */ = {isa = PBXBuildFile; productRef = A6BF559ADB8B9BD92E5B6A9A /* DeskMateCore */; };
+		CD2707C4595DD753709B66A3 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3DCB6F7A7C3AF9A31A10E6B9 /* AppDelegate.swift */; };
+		CD277ACA6AEC7D123279090E /* Sounds in Resources */ = {isa = PBXBuildFile; fileRef = 1D71D934904E58C8F59611C8 /* Sounds */; };
+		D34520104D09D3F2A1ED8721 /* BehaviourView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EDF5B3489BE3804D50C13DE /* BehaviourView.swift */; };
+		D8B4DE6E50D8FE4A94D55AE4 /* ImageFiles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46453BD78B98C01DEDBA8347 /* ImageFiles.swift */; };
+		ED749BBE48A14340E47696F8 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F45D2B4A02A6314138127E86 /* AppModel.swift */; };
+		F1DAA08C2D50CFE2F301E9F9 /* CharacterCreationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3405D279B6A7086BF950DFD5 /* CharacterCreationView.swift */; };
+		FB99047EFE065BD4E2466FB6 /* FloatingCharacterWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E9846C985F67A68C1C8B28A /* FloatingCharacterWindow.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		08A21E6B12FEED4E3AD96BCE /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8B6FD8A12E5C6B79AA0FFD6F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 287497A918A230785CAA0EC9;
+			remoteInfo = DeskMate;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		19B34182886C63EF3FB156FD /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.0.sdk/System/Library/Frameworks/Cocoa.framework; sourceTree = DEVELOPER_DIR; };
+		1BDD186E3F2C7A31FE553038 /* SpritePreview.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SpritePreview.swift; sourceTree = "<group>"; };
+		1D71D934904E58C8F59611C8 /* Sounds */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; path = Sounds; sourceTree = "<group>"; };
+		1E9846C985F67A68C1C8B28A /* FloatingCharacterWindow.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FloatingCharacterWindow.swift; sourceTree = "<group>"; };
+		298C854F6F173738FDA25245 /* Characters */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; path = Characters; sourceTree = "<group>"; };
+		3405D279B6A7086BF950DFD5 /* CharacterCreationView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CharacterCreationView.swift; sourceTree = "<group>"; };
+		3CB2F56E2A973FE6CBE9A856 /* AppIcon.icns */ = {isa = PBXFileReference; includeInIndex = 1; path = AppIcon.icns; sourceTree = "<group>"; };
+		3DCB6F7A7C3AF9A31A10E6B9 /* AppDelegate.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		46453BD78B98C01DEDBA8347 /* ImageFiles.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ImageFiles.swift; sourceTree = "<group>"; };
+		46511A456E978D6B6FA2CE95 /* DesktopInteraction.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DesktopInteraction.swift; sourceTree = "<group>"; };
+		4EDF5B3489BE3804D50C13DE /* BehaviourView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = BehaviourView.swift; sourceTree = "<group>"; };
+		5A277E0006A627E408EEFB91 /* CharacterGalleryView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CharacterGalleryView.swift; sourceTree = "<group>"; };
+		626D4BA0C19A1DB33C0D0A51 /* DeskMate.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DeskMate.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		62F4EE06BA119E935D43A671 /* DeskMateMain.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DeskMateMain.swift; sourceTree = "<group>"; };
+		68D05BA7DB80A5A160994607 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		70C284BCBC95F6B2B2D6505D /* SettingsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		718E07F4FAD2298BD79479AF /* SystemServices.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SystemServices.swift; sourceTree = "<group>"; };
+		74F09A042359F594903356E3 /* README.md */ = {isa = PBXFileReference; includeInIndex = 1; path = README.md; sourceTree = "<group>"; };
+		7F93CE4E3E01DD138A8E918A /* SpriteSheetCache.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SpriteSheetCache.swift; sourceTree = "<group>"; };
+		ACA0981EFCA85C12DEE6F016 /* CharacterMenu.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CharacterMenu.swift; sourceTree = "<group>"; };
+		BCC241ADE69135E19209CCF4 /* ActionsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ActionsView.swift; sourceTree = "<group>"; };
+		CE3D869198F3AFC324844151 /* ScreenManager.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ScreenManager.swift; sourceTree = "<group>"; };
+		DD6FA1894C067F5044D87374 /* DesktopController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DesktopController.swift; sourceTree = "<group>"; };
+		E19BBA1498EB9DBC8C04A073 /* Wardrobe */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; path = Wardrobe; sourceTree = "<group>"; };
+		E4069C7C4AE5C07709360753 /* CreationModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CreationModel.swift; sourceTree = "<group>"; };
+		EA4A44FFEE094536CFFB47EE /* CharacterScene.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CharacterScene.swift; sourceTree = "<group>"; };
+		F45D2B4A02A6314138127E86 /* AppModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		F97FE346F08A8C34EF49502C /* PhotoReader.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PhotoReader.swift; sourceTree = "<group>"; };
+		FE263D54082A10D35839A36B /* DashboardView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		F03EDE2A2795EDB869F3307A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BEB0B6B9AC5BDE792879F247 /* DeskMateCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		2E8AA4C0F829F7D3873E556B /* Desktop */ = {
+			isa = PBXGroup;
+			children = (
+				DD6FA1894C067F5044D87374 /* DesktopController.swift */,
+				46511A456E978D6B6FA2CE95 /* DesktopInteraction.swift */,
+				1E9846C985F67A68C1C8B28A /* FloatingCharacterWindow.swift */,
+				CE3D869198F3AFC324844151 /* ScreenManager.swift */,
+			);
+			name = Desktop;
+			path = Desktop;
+			sourceTree = "<group>";
+		};
+		3D83878EC3854CDADD44B59E /* Animation */ = {
+			isa = PBXGroup;
+			children = (
+				EA4A44FFEE094536CFFB47EE /* CharacterScene.swift */,
+				7F93CE4E3E01DD138A8E918A /* SpriteSheetCache.swift */,
+			);
+			name = Animation;
+			path = Animation;
+			sourceTree = "<group>";
+		};
+		47CCB2625D12BD0C7961B212 /* Support */ = {
+			isa = PBXGroup;
+			children = (
+				46453BD78B98C01DEDBA8347 /* ImageFiles.swift */,
+				718E07F4FAD2298BD79479AF /* SystemServices.swift */,
+			);
+			name = Support;
+			path = Support;
+			sourceTree = "<group>";
+		};
+		57E691393EF616706BB60A76 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				3DCB6F7A7C3AF9A31A10E6B9 /* AppDelegate.swift */,
+				F45D2B4A02A6314138127E86 /* AppModel.swift */,
+				ACA0981EFCA85C12DEE6F016 /* CharacterMenu.swift */,
+				62F4EE06BA119E935D43A671 /* DeskMateMain.swift */,
+			);
+			name = App;
+			path = App;
+			sourceTree = "<group>";
+		};
+		8BD883D385C759C3D88B3396 /* Creation */ = {
+			isa = PBXGroup;
+			children = (
+				E4069C7C4AE5C07709360753 /* CreationModel.swift */,
+				F97FE346F08A8C34EF49502C /* PhotoReader.swift */,
+			);
+			name = Creation;
+			path = Creation;
+			sourceTree = "<group>";
+		};
+		8C9B434A9499D99DEA14A33D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				626D4BA0C19A1DB33C0D0A51 /* DeskMate.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		9D7D7B41CD123AB7BA7F1F53 /* OS X */ = {
+			isa = PBXGroup;
+			children = (
+				19B34182886C63EF3FB156FD /* Cocoa.framework */,
+			);
+			name = "OS X";
+			sourceTree = "<group>";
+		};
+		B11FA4A755CB9BABCDFB7798 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				9D7D7B41CD123AB7BA7F1F53 /* OS X */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		B43D60CCF16EAA5E993EF38E /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				BCC241ADE69135E19209CCF4 /* ActionsView.swift */,
+				4EDF5B3489BE3804D50C13DE /* BehaviourView.swift */,
+				3405D279B6A7086BF950DFD5 /* CharacterCreationView.swift */,
+				5A277E0006A627E408EEFB91 /* CharacterGalleryView.swift */,
+				FE263D54082A10D35839A36B /* DashboardView.swift */,
+				70C284BCBC95F6B2B2D6505D /* SettingsView.swift */,
+				1BDD186E3F2C7A31FE553038 /* SpritePreview.swift */,
+			);
+			name = Views;
+			path = Views;
+			sourceTree = "<group>";
+		};
+		CCE8CB962F00D8DCB4DF40F5 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				68D05BA7DB80A5A160994607 /* Info.plist */,
+				3CB2F56E2A973FE6CBE9A856 /* AppIcon.icns */,
+			);
+			name = Config;
+			path = Config;
+			sourceTree = "<group>";
+		};
+		D8E57BC1F594668BE149B1FE = {
+			isa = PBXGroup;
+			children = (
+				8C9B434A9499D99DEA14A33D /* Products */,
+				B11FA4A755CB9BABCDFB7798 /* Frameworks */,
+				FEB050742081072F57CA9725 /* DeskMate */,
+				FCCB47DACA7813B473B5811E /* Resources */,
+				CCE8CB962F00D8DCB4DF40F5 /* Config */,
+				74F09A042359F594903356E3 /* README.md */,
+			);
+			sourceTree = "<group>";
+		};
+		FCCB47DACA7813B473B5811E /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				298C854F6F173738FDA25245 /* Characters */,
+				E19BBA1498EB9DBC8C04A073 /* Wardrobe */,
+				1D71D934904E58C8F59611C8 /* Sounds */,
+			);
+			name = Resources;
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		FEB050742081072F57CA9725 /* DeskMate */ = {
+			isa = PBXGroup;
+			children = (
+				3D83878EC3854CDADD44B59E /* Animation */,
+				57E691393EF616706BB60A76 /* App */,
+				8BD883D385C759C3D88B3396 /* Creation */,
+				2E8AA4C0F829F7D3873E556B /* Desktop */,
+				47CCB2625D12BD0C7961B212 /* Support */,
+				B43D60CCF16EAA5E993EF38E /* Views */,
+			);
+			name = DeskMate;
+			path = DeskMate;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		287497A918A230785CAA0EC9 /* DeskMate */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DAFC7D0B2F0B7F24F2F6DDB1 /* Build configuration list for PBXNativeTarget "DeskMate" */;
+			buildPhases = (
+				613B809F31CCECBC1252EA97 /* Sources */,
+				F03EDE2A2795EDB869F3307A /* Frameworks */,
+				274D1E81D962F83E5B70B768 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DeskMate;
+			packageProductDependencies = (
+				A6BF559ADB8B9BD92E5B6A9A /* DeskMateCore */,
+			);
+			productName = DeskMate;
+			productReference = 626D4BA0C19A1DB33C0D0A51 /* DeskMate.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		8B6FD8A12E5C6B79AA0FFD6F /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 0D102425C1B5A21882F1DA20 /* Build configuration list for PBXProject "DeskMate" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = D8E57BC1F594668BE149B1FE;
+			minimizedProjectReferenceProxies = 0;
+			packageReferences = (
+				A00E4A39FC7A51F077C88889 /* XCLocalSwiftPackageReference "DeskMateCore" */,
+			);
+			preferredProjectObjectVersion = 100;
+			productRefGroup = 8C9B434A9499D99DEA14A33D /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				287497A918A230785CAA0EC9 /* DeskMate */,
+				C6B7A753073CAB4B969F31EF /* Make Download */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		274D1E81D962F83E5B70B768 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B4AA7584F23FD28A7B1DABFE /* Characters in Resources */,
+				1863C718BFCBBC53EEC9E8C7 /* Wardrobe in Resources */,
+				CD277ACA6AEC7D123279090E /* Sounds in Resources */,
+				A03F79BA854060343FAE5E99 /* AppIcon.icns in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		66BC6F17F547CED05CBBFA71 /* Make DeskMate.dmg */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Make DeskMate.dmg";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/bash;
+			shellScript = "exec /bin/bash \"$SRCROOT/Scripts/package.sh\" \"$BUILT_PRODUCTS_DIR/DeskMate.app\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		613B809F31CCECBC1252EA97 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				655B1C8F2B197B4F49A684B0 /* CharacterScene.swift in Sources */,
+				BBF19BF1CA21E23B831CA1CE /* SpriteSheetCache.swift in Sources */,
+				CD2707C4595DD753709B66A3 /* AppDelegate.swift in Sources */,
+				ED749BBE48A14340E47696F8 /* AppModel.swift in Sources */,
+				28A021C4CE9D68F05F836EDF /* CharacterMenu.swift in Sources */,
+				460D9A69D58C9485F0CAB386 /* DeskMateMain.swift in Sources */,
+				AF75869879EDD234B69BEE9B /* CreationModel.swift in Sources */,
+				22287A792D29A365A3B3E0A0 /* PhotoReader.swift in Sources */,
+				36CE7451ABD12934B4155FE3 /* DesktopController.swift in Sources */,
+				1D6B28305A4FF9457B0184A3 /* DesktopInteraction.swift in Sources */,
+				FB99047EFE065BD4E2466FB6 /* FloatingCharacterWindow.swift in Sources */,
+				9DCB023DBB5D494674E3EB94 /* ScreenManager.swift in Sources */,
+				D8B4DE6E50D8FE4A94D55AE4 /* ImageFiles.swift in Sources */,
+				8C5AB631241E7D13444D87EC /* SystemServices.swift in Sources */,
+				2C8096BFE5660346E2840E90 /* ActionsView.swift in Sources */,
+				D34520104D09D3F2A1ED8721 /* BehaviourView.swift in Sources */,
+				F1DAA08C2D50CFE2F301E9F9 /* CharacterCreationView.swift in Sources */,
+				0EBEAE106978852AC03AAD5B /* CharacterGalleryView.swift in Sources */,
+				0C4EFE1A244D118F783336CC /* DashboardView.swift in Sources */,
+				91FF80D996CF9AE3F90DFD58 /* SettingsView.swift in Sources */,
+				7F02387140DEBE5CD1988E02 /* SpritePreview.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		80D2C1633F573F5ECEBE0253 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = DeskMate;
+			target = 287497A918A230785CAA0EC9 /* DeskMate */;
+			targetProxy = 08A21E6B12FEED4E3AD96BCE /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		50527A0A1A4620F7C2BF30CA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Config/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.deskmate.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_UPCOMING_FEATURE_CONCISE_MAGIC_FILE = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		5F3DC6FE0D2B62847C4294FC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_NAME = "Make Download";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		8CA1E9D99748CA6FFB6D4355 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		B8DD3AA52C67372C1BDD7143 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Config/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.deskmate.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_UPCOMING_FEATURE_CONCISE_MAGIC_FILE = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		C3648018EA11544C2582E4B2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		DFF3CDF16493DF203D470039 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_NAME = "Make Download";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0D102425C1B5A21882F1DA20 /* Build configuration list for PBXProject "DeskMate" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8CA1E9D99748CA6FFB6D4355 /* Debug */,
+				C3648018EA11544C2582E4B2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5EB6DDA0EBCA16787F1EDD56 /* Build configuration list for PBXAggregateTarget "Make Download" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5F3DC6FE0D2B62847C4294FC /* Release */,
+				DFF3CDF16493DF203D470039 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DAFC7D0B2F0B7F24F2F6DDB1 /* Build configuration list for PBXNativeTarget "DeskMate" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				50527A0A1A4620F7C2BF30CA /* Release */,
+				B8DD3AA52C67372C1BDD7143 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		A00E4A39FC7A51F077C88889 /* XCLocalSwiftPackageReference "DeskMateCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = DeskMateCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A6BF559ADB8B9BD92E5B6A9A /* DeskMateCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = DeskMateCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 8B6FD8A12E5C6B79AA0FFD6F /* Project object */;
+}
