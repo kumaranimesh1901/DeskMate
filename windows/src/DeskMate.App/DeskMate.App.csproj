@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>DeskMate</AssemblyName>
+    <RootNamespace>DeskMate.App</RootNamespace>
+    <!-- Windows 10 version 1809. -->
+    <TargetFramework>net10.0-windows10.0.17763.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <UseWPF>true</UseWPF>
+    <!-- WPF needs real cultures. -->
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
+    <!-- The installer brings .NET along, already compiled for the processor, so that DeskMate starts quickly. -->
+    <PublishSelfContained>true</PublishSelfContained>
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <ApplicationIcon>Assets/DeskMate.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyTitle>DeskMate</AssemblyTitle>
+    <Description>A little companion for your desktop</Description>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- WPF0001: the built-in Fluent look is still marked as experimental. The Windows tests open every page with it. -->
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+    <EventSourceSupport>false</EventSourceSupport>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <TieredPGO>false</TieredPGO>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../DeskMate.Rendering/DeskMate.Rendering.csproj" />
+    <InternalsVisibleTo Include="DeskMate.Windows.Tests" />
+    <!-- Artwork and sounds are shared with the Mac app. -->
+    <Content Include="$(RepoRoot)app/Resources/**/*.webp;$(RepoRoot)app/Resources/**/*.json;$(RepoRoot)app/Resources/**/*.wav">
+      <Link>%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <!-- Only its face detector is used, so compiling all of it ahead of time would double its size for nothing. -->
+    <PublishReadyToRunExclude Include="Microsoft.Windows.SDK.NET.dll" />
+    <Resource Include="Assets/DeskMate.png" />
+    <None Include="Assets/DeskMate.ico" />
+  </ItemGroup>
+  <!-- Debug symbols of the drawing library: 100 MB that nobody needs on their PC. -->
+  <Target Name="LeaveSymbolsOut" AfterTargets="ComputeResolvedFilesToPublishList">
+    <ItemGroup><ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Extension)' == '.pdb'" /></ItemGroup>
+  </Target>
+</Project>

@@ -1,4 +1,4 @@
-import { esc } from './client/releases.js';
+import { esc, windowsName } from './client/releases.js';
 
 export const nav = [
   ['/features/', 'Features'], ['/characters/', 'Characters'], ['/create/', 'Create Your Character'], ['/docs/', 'Documentation'], ['/faq/', 'FAQ'], ['/about/', 'About'],
@@ -7,14 +7,16 @@ export const nav = [
 /** A character that plays one animation. The still picture shows until, or instead of, the animation. */
 export const sprite = (char, clip, alt = '') => `<span class="sprite"><img src="/img/still-${char}.webp" width="300" height="290" alt="${esc(alt)}" loading="lazy" decoding="async"><canvas data-char="${char}" data-clip="${clip}" width="300" height="290" aria-hidden="true"></canvas></span>`;
 
-export const onlyMac = 'DeskMate is currently available exclusively for macOS.';
+/** Vanishes by itself with the first Windows release. */
+export const soonNote = (slot) => `<p class="soon" data-release="soon">${slot('soon')}</p>`;
+const more = [['/release-notes/', 'Release Notes'], ['/security/', 'Security'], ['/privacy/', 'Privacy Policy'], ['/terms/', 'Terms of Service']];
 
 export function layout(page, body, site) {
   const { path, title, description } = page, url = site.url ? site.url + path : null, cur = (h) => (h === path ? ' aria-current="page"' : '');
   const links = nav.map(([h, t]) => `<a href="${h}"${cur(h)}>${t}</a>`).join('');
-  const full = path === '/' ? 'DeskMate: a little companion for your Mac desktop' : `${title} · DeskMate`;
+  const full = path === '/' ? 'DeskMate: a little companion for your desktop' : `${title} · DeskMate`;
   const app = {
-    '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'DeskMate', applicationCategory: 'EntertainmentApplication', operatingSystem: `macOS ${site.defaults.minimumMacOS} or later`,
+    '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'DeskMate', applicationCategory: 'EntertainmentApplication', operatingSystem: `macOS ${site.defaults.minimumMacOS} or later${site.releases?.some((r) => r.windows) ? `, ${windowsName}` : ''}`,
     description, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, ...(site.url && { url: `${site.url}/`, image: `${site.url}/img/og.jpg` }), ...(site.releases?.[0] && { softwareVersion: site.releases[0].version }),
   };
   return `<!doctype html>
@@ -46,8 +48,8 @@ ${path === '/' ? `<script type="application/ld+json">${JSON.stringify(app).repla
 </div></header>
 <main id="main">${body}</main>
 <footer><div class="wrap">
-<div><p>DeskMate is a free app for Mac.<br>Its six characters are original designs.</p><p><button type="button" data-motion-toggle hidden>Pause</button></p></div>
-<nav aria-label="Footer"><a href="/">Home</a>${links}<a href="/download/">Download</a><a href="/privacy/">Privacy Policy</a>${site.repo ? `<a href="https://github.com/${esc(site.repo)}" rel="noopener">Source code</a>` : ''}</nav>
+<div><p>DeskMate is a free app for your desktop.<br>Its six characters are original designs.</p><p><button type="button" data-motion-toggle hidden>Pause</button></p></div>
+<nav aria-label="Footer"><a href="/">Home</a>${links}<a href="/download/">Download</a>${more.map(([h, t]) => `<a href="${h}"${cur(h)}>${t}</a>`).join('')}${site.repo ? `<a href="https://github.com/${esc(site.repo)}" rel="noopener">Source code</a>` : ''}</nav>
 </div></footer>
 </body>
 </html>

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>DeskMate.Core</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- The six characters, shared with the Mac app. -->
+    <EmbeddedResource Include="$(RepoRoot)shared/cast.json" LogicalName="cast.json" />
+    <EmbeddedResource Include="$(RepoRoot)shared/update-key.pem" LogicalName="update-key.pem" Condition="Exists('$(RepoRoot)shared/update-key.pem')" />
+    <InternalsVisibleTo Include="DeskMate.Core.Tests" />
+  </ItemGroup>
+</Project>

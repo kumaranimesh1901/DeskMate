@@ -1,7 +1,7 @@
-import { sprite, onlyMac } from '../layout.mjs';
+import { sprite } from '../layout.mjs';
 import { cast } from '../client/cast.js';
 
-export const page = { path: '/', title: 'Home', description: 'Little characters. Big personality. Always on your desktop. DeskMate is a free companion app for Mac with six animated characters, and one you make from a photo.' };
+export const page = { path: '/', title: 'Home', description: 'Little characters. Big personality. Always on your desktop. DeskMate is a free companion app for Mac and Windows with six animated characters, and one you make from a photo.' };
 
 const ids = Object.keys(cast);
 export const body = ({ slot }) => `
@@ -9,9 +9,8 @@ export const body = ({ slot }) => `
   <div class="intro">
     <h1>Meet your new desktop companion.</h1>
     <p class="lead">Little characters. Big personality. Always on your desktop.</p>
-    <div class="actions"><a class="btn primary big" href="/download/">Download for Mac</a><a class="btn big" href="/characters/">Explore Characters</a></div>
-    <p class="meta only-mac" data-release="hero">${slot('hero')}</p>
-    <p class="other-os">${onlyMac}</p>
+    <div class="actions"><span data-release="cta">${slot('cta')}</span><a class="btn big" href="/characters/">Explore Characters</a></div>
+    <p class="meta" data-release="hero">${slot('hero')}</p>
   </div>
   <div id="stage"></div>
   <div class="stills">${['kai', 'mika', 'bolt'].map((c) => `<img src="/img/still-${c}.webp" width="300" height="290" alt="">`).join('')}</div>
@@ -23,7 +22,7 @@ export const body = ({ slot }) => `
 </div>
 
 <section><div class="wrap">
-  <h2>That was a preview.<br>On your Mac, they move in.</h2>
+  <h2>That was a preview.<br>On your computer, they move in.</h2>
   <p class="lead">DeskMate has no window around the character. It stands on your actual desktop, above your apps, while you work.</p>
   <div class="bento">
     <div class="tile wide"><h3>Right-click for a favour</h3><p>Ask for a dance, a nap or a snack. Or switch to someone else.</p>
@@ -42,14 +41,14 @@ export const body = ({ slot }) => `
 
 <section><div class="wrap split">
   <div><h2>Or make one that looks like you</h2><p class="lead">Choose a photo. DeskMate reads the hair, clothes and colours, and dresses a character in that look, with 20 animations.</p>
-  <p class="soft">The photo is read on your Mac. It is not uploaded unless you turn on an online service yourself.</p>
+  <p class="soft">The photo is read on your computer. It is not uploaded unless you turn on an online service yourself.</p>
   <div class="actions"><a class="btn" href="/create/">Try it here</a></div></div>
   <img class="looks" src="/img/looks.webp" width="880" height="280" alt="Five characters with different hairstyles, skin tones and clothes, all made with the character builder" loading="lazy" decoding="async">
 </div></section>
 
 <section class="closing"><div class="wrap">
   <h2>Your desktop has room for one more</h2>
-  <div class="actions"><a class="btn primary big" href="/download/">Download for Mac</a></div>
+  <div class="actions" data-release="cta">${slot('cta')}</div>
   <p class="meta" data-release="hero">${slot('hero')}</p>
   ${sprite('mika', 'wave', 'Mika waving')}
 </div></section>`;

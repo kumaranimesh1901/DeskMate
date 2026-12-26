@@ -57,6 +57,20 @@ struct SettingsView: View {
             } header: { Text("Character creation") } footer: {
                 Text("API keys are stored in your Keychain. A key is only sent to the address it was entered for. DeskMate asks before it sends a photo.").font(.caption).foregroundStyle(.secondary)
             }
+            Section("Updates") {
+                Toggle(isOn: $model.settings.checkForUpdates) {
+                    Text("Look for new versions")
+                    Text("Asks GitHub once a day for the newest version number. Nothing about you is sent.")
+                }
+                LabeledContent {
+                    if model.newVersion != nil { Button("Open Download Page") { NSWorkspace.shared.open(NewVersion.website) } }
+                    else { Button("Check Now") { Task { await model.lookForUpdate() } }.disabled(model.isLookingForUpdate) }
+                } label: {
+                    Text(model.newVersion.map { "DeskMate \($0.version) is available" } ?? "DeskMate \(AppModel.version)")
+                    if let s = model.updateStatus { Text(s) }
+                }
+                if let notes = model.newVersion?.notes, !notes.isEmpty { Text(verbatim: notes).font(.callout).foregroundStyle(.secondary).textSelection(.enabled) }
+            }
             Section("Your data") {
                 Button("Delete All My Data…", role: .destructive) { isDeleting = true }
             }

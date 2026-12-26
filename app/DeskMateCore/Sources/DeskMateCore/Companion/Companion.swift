@@ -177,15 +177,16 @@ public final class Companion {
         case .resting(let until):
             if !greeted, now > 1.2 { greeted = true; greet(); return }
             if followsCursor { follow(world); return }
-            if settings.cursorInteraction, now >= nextWatch, cursorDistance < 260 * settings.characterSize, cursorSpeed > 60, animation.posture == .standing {
-                plan = .watching(until: now + brain.random(2.5...6)); nextWatch = now + brain.random(14...40)
+            if settings.cursorInteraction, now >= nextWatch, cursorDistance < 260 * settings.characterSize * settings.interactionSensitivity,
+               cursorSpeed > 60 / settings.interactionSensitivity, animation.posture == .standing {
+                plan = .watching(until: now + brain.random(2.5...6)); nextWatch = now + brain.random(14...40) / settings.interactionSensitivity
                 animation.play(.lookAtCursor); say(.cursor, urgent: false)
                 return
             }
             guard now >= until else { return }
             guard settings.randomActivities else { plan = .resting(until: now + 3); return }
             let can = Set(Activity.allCases.filter { character.supports($0.state) })
-            let c = BehaviourEngine.Context(hour: hour(), canPerch: settings.sitOnWindows && !reachable(world).isEmpty, available: can)
+            let c = BehaviourEngine.Context(hour: hour(), canPerch: settings.sitOnWindows && !reachable(world).isEmpty, available: can, movement: settings.movementFrequency, animation: settings.animationFrequency)
             if let choice = brain.choose(c) { start(choice.activity, duration: choice.duration, world: world, asked: false) } else { rest() }
         }
     }

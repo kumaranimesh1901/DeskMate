@@ -8,7 +8,7 @@ const dist = join(dirname(fileURLToPath(import.meta.url)), '../dist'), port = Nu
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain' };
 const rules = [];
 for (const line of (await readFile(join(dist, '_headers'), 'utf8')).split('\n')) {
-  if (/^\//.test(line)) rules.push({ match: new RegExp(`^${line.trim().replace(/[.]/g, '\\.').replace(/\*/g, '.*')}$`), headers: [] });
+  if (/^\//.test(line)) rules.push({ match: new RegExp(`^${line.trim().replace(/[\\^$.|?+()[\]{}]/g, '\\$&').replaceAll('*', '.*')}$`), headers: [] });
   else if (/^\s+\S/.test(line)) { const i = line.indexOf(':'); rules.at(-1).headers.push([line.slice(0, i).trim(), line.slice(i + 1).trim()]); }
 }
 createServer(async (req, res) => {

@@ -1,7 +1,11 @@
-# The app and the website have no third-party packages. Only the GitHub Actions need updates.
+# The Mac app and the website have no third-party packages. The Windows app has SkiaSharp and its tests.
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+  - package-ecosystem: nuget
+    directory: /windows
     schedule: { interval: weekly }
     cooldown: { default-days: 7 }

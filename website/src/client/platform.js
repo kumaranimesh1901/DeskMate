@@ -16,3 +16,14 @@ export function macProblem({ architecture, platformVersion }, archs, minimum) {
   if (have && need && have < need) return `This Mac seems to run macOS ${have}. DeskMate needs macOS ${need} or later.`;
   return null;
 }
+
+/** Chrome and Edge report Windows by its API version: 7 is Windows 10 version 1809, 13 and up is Windows 11. */
+export function windowsProblem({ platformVersion, bitness, wow64 }) {
+  const have = parseInt(platformVersion, 10);
+  if (have >= 0 && have < 7) return 'This version of Windows is too old. DeskMate needs Windows 10 version 1809 or later.';
+  if (bitness === '32' && !wow64) return 'This looks like a 32-bit Windows. DeskMate needs a 64-bit Windows and will not run on it.';
+  return null;
+}
+
+/** Whose parts of the page are shown first. */
+export const audience = (os) => (os === 'mac' || os === 'windows' ? os : 'other');

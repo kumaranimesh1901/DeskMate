@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>DeskMate.Rendering</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../DeskMate.Core/DeskMate.Core.csproj" />
+    <!-- Decodes WebP, which Windows 10 cannot do without an extra download, and draws the character. -->
+    <PackageReference Include="SkiaSharp" Version="4.159.0" />
+    <InternalsVisibleTo Include="DeskMate.Core.Tests" />
+  </ItemGroup>
+</Project>

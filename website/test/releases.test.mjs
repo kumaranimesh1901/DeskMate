@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { compareVersions, downloadPanel, heroMeta, installSteps, normalize, notesHTML, previous, slots } from '../src/client/releases.js';
+import { available, checksum, compareVersions, cta, downloadPanel, heroMeta, history, installSteps, normalize, soon, notesHTML, previous, slots } from '../src/client/releases.js';
 
 const repo = 'someone/DeskMate', sha = 'a'.repeat(64), d = { minimumMacOS: '14.0', architectures: ['arm64'] };
 const release = (v, o = {}, asset = {}) => ({
@@ -21,8 +21,33 @@ test('GitHub’s own checksum goes before the one in the notes', () => {
   assert.equal(normalize([release('1.0.0', {}, { digest: `sha256:${'b'.repeat(64)}` })], repo)[0].file.sha256, 'b'.repeat(64));
 });
 test('an installer from elsewhere is not offered', () => assert.equal(normalize([release('1.0.0', {}, { browser_download_url: 'https://evil.example/DeskMate.dmg' })], repo).length, 0));
+
+// ---- Windows ----
+const exe = (v, a) => ({ name: `DeskMate-${v}-${a}.exe`, size: 82e6, download_count: 3, digest: `sha256:${(a === 'x64' ? 'c' : 'd').repeat(64)}`, browser_download_url: `https://github.com/${repo}/releases/download/v${v}/DeskMate-${v}-${a}.exe` });
+const both = (v, body) => { const r = release(v, body && { body }); r.assets.push(exe(v, 'x64'), exe(v, 'arm64'), { name: 'update.json', browser_download_url: `https://github.com/${repo}/releases/download/v${v}/update.json` }); return r; };
+const part = (html, os) => html.split(`<div data-for="${os}">`)[1].split('<div data-for=')[0];
+
+test('before the first Windows release nothing pretends that there is one', () => {
+  const list = normalize([release('1.0.0')], repo);
+  assert.equal(list[0].windows, null); assert.match(soon(list), /isn’t out yet/); assert.match(available(list), /for macOS\. The Windows/); assert.doesNotMatch(cta(list), /Download for Windows/);
+  assert.doesNotMatch(part(downloadPanel(list, repo, d), 'windows'), /<a /); assert.match(part(downloadPanel(list, repo, d), 'mac'), /DeskMate-1\.0\.0\.dmg/);
+});
+test('a release for both systems offers each its own files', () => {
+  const list = normalize([both('1.1.0')], repo), html = part(downloadPanel(list, repo, d), 'windows');
+  for (const t of ['DeskMate-1.1.0-x64.exe', 'DeskMate-1.1.0-arm64.exe', '82 MB', 'version 1809', 'Not signed']) assert.ok(html.includes(t), t);
+  assert.doesNotMatch(html, /\.dmg/); assert.equal(soon(list), ''); assert.equal(available(list), 'DeskMate is currently available for macOS and Windows.'); assert.match(cta(list), /Download for Windows/);
+  const sums = part(checksum(list), 'windows'); assert.ok(sums.includes('c'.repeat(64)) && sums.includes('d'.repeat(64))); assert.match(sums, /Get-FileHash/); assert.match(history(list), /macOS and Windows/);
+});
+test('each system keeps its own newest version', () => {
+  const list = normalize([release('1.2.0'), both('1.1.0')], repo), html = downloadPanel(list, repo, d);
+  assert.match(part(html, 'mac'), /1\.2\.0/); assert.match(part(html, 'windows'), /1\.1\.0/);
+});
+test('SmartScreen is explained only when it is needed', () => {
+  assert.match(part(installSteps(normalize([both('1.1.0')], repo)), 'windows'), /Run anyway[\s\S]*Smart App Control/);
+  assert.doesNotMatch(part(installSteps(normalize([both('1.1.0', '<!-- deskmate-release {"windows":{"signed":true}} -->')], repo)), 'windows'), /Run anyway/);
+});
 test('without a release there is no download button', () => {
-  assert.doesNotMatch(downloadPanel([], repo, d), /<a /);
+  assert.doesNotMatch(downloadPanel([], repo, d), /<a /); assert.doesNotMatch(downloadPanel([], repo, d), /undefined|null/);
   assert.match(downloadPanel(null, repo, d), /releases\/latest/);
 });
 test('the panel shows this release’s own facts', () => {

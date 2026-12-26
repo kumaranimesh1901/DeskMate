@@ -10,7 +10,7 @@ const all = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirecto
 const pages = all(dist).filter((f) => f.endsWith('.html')).map((f) => [f.slice(dist.length), readFileSync(f, 'utf8')]);
 
 test('all pages exist', () => {
-  for (const p of ['', 'features/', 'characters/', 'create/', 'download/', 'docs/', 'faq/', 'about/', 'privacy/']) assert.ok(existsSync(join(dist, p, 'index.html')), p);
+  for (const p of ['', 'features/', 'characters/', 'create/', 'download/', 'docs/', 'faq/', 'about/', 'privacy/', 'terms/', 'security/', 'release-notes/']) assert.ok(existsSync(join(dist, p, 'index.html')), p);
 });
 for (const [name, html] of pages) {
   test(`${name}: links, files and anchors exist`, () => {
@@ -37,4 +37,4 @@ for (const [name, html] of pages) test(`${name}: outside links use https`, () =>
 test('no keys or tokens in the published files', () => {
   for (const f of all(dist).filter((x) => /\.(html|js|json|txt|css)$/.test(x))) assert.doesNotMatch(readFileSync(f, 'utf8'), /sk-ant-|sk-proj-|ghp_|github_pat_|gho_|BEGIN [A-Z ]*PRIVATE KEY/, f);
 });
-test('sitemap lists the pages when the address is known', { skip: !existsSync(join(dist, 'sitemap.xml')) }, () => assert.equal(readFileSync(join(dist, 'sitemap.xml'), 'utf8').match(/<loc>/g).length, 9));
+test('sitemap lists the pages when the address is known', { skip: !existsSync(join(dist, 'sitemap.xml')) }, () => assert.equal(readFileSync(join(dist, 'sitemap.xml'), 'utf8').match(/<loc>/g).length, 12));

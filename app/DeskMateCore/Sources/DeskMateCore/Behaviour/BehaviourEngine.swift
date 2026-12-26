@@ -19,7 +19,10 @@ public struct BehaviourEngine: Sendable {
         public var hour: Int
         public var canPerch: Bool
         public var available: Set<Activity>
-        public init(hour: Int, canPerch: Bool, available: Set<Activity>) { self.hour = hour; self.canPerch = canPerch; self.available = available }
+        public var movement: Double, animation: Double
+        public init(hour: Int, canPerch: Bool, available: Set<Activity>, movement: Double = 1, animation: Double = 1) {
+            self.hour = hour; self.canPerch = canPerch; self.available = available; self.movement = movement; self.animation = animation
+        }
     }
     public struct Choice: Equatable, Sendable {
         public var activity: Activity
@@ -60,6 +63,12 @@ public struct BehaviourEngine: Sendable {
             // Avoid loops: the last few activities are less attractive.
             for (i, r) in recent.reversed().prefix(4).enumerated() where r == a { w *= [0.08, 0.35, 0.6, 0.8][i] }
             if let last = recent.last { w *= Self.followUp(last, a) }
+            // What the person asked for in the settings.
+            switch a {
+            case .stroll, .run, .perch: w *= c.movement
+            case .dance, .jump, .wave, .sing, .play, .float: w *= c.animation
+            default: break
+            }
             out[a] = w
         }
         return out
