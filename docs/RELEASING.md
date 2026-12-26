@@ -18,10 +18,10 @@ The Windows app installs an update only when it is signed with DeskMate's own ke
 
    ```
    openssl ecparam -name prime256v1 -genkey -noout -out ~/Desktop/deskmate-update-key.pem
-   openssl ec -in ~/Desktop/deskmate-update-key.pem -pubout
+   openssl ec -in ~/Desktop/deskmate-update-key.pem -pubout | tee /dev/tty | pbcopy
    ```
 
-2. The second line prints a text from `BEGIN PUBLIC KEY` to `END PUBLIC KEY`. Save it as `shared/update-key.pem` in this repository. This half may be public.
+2. The second line prints a text from `BEGIN PUBLIC KEY` to `END PUBLIC KEY` and copies it. Save it as `shared/update-key.pem` in this repository. This half may be public.
 3. Open `deskmate-update-key.pem` on the desktop with TextEdit and copy everything. On GitHub open **Settings › Secrets and variables › Actions › New repository secret**, name it `UPDATE_SIGNING_KEY` and paste.
 4. Keep the file somewhere safe, such as a password manager, and delete it from the desktop. Never send it to anybody and never put it into the repository.
 

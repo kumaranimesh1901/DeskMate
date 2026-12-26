@@ -84,7 +84,7 @@ const only = (os, html, tag = 'span') => `<${tag} data-for="${os}">${html}</${ta
 export const windowsName = 'Windows 10 (version 1809) or later';
 
 export const soon = (releases) => (newest(releases, 'windows') ? '' : 'The Windows version is being tested and isn’t out yet.');
-export const available = (releases) => (newest(releases, 'windows') ? 'DeskMate is currently available for macOS and Windows.' : 'DeskMate is currently available for macOS. The Windows version is being tested.');
+export const available = (releases) => (newest(releases, 'windows') ? 'DeskMate is currently available for macOS, and as a beta for Windows.' : 'DeskMate is currently available for macOS. The Windows version is being tested.');
 
 export function heroMeta(releases, d) {
   const m = newest(releases, 'mac'), w = newest(releases, 'windows');
@@ -126,11 +126,12 @@ function windowsPanel(releases, repo) {
       : `<h2>The Windows version is on its way</h2><p>${soon([])} The download button will appear here as soon as it is.</p>`;
   }
   const { x64, arm64, signed } = r.windows, count = [x64, arm64].reduce((n, f) => (f?.downloads == null ? n : (n ?? 0) + f.downloads), null);
-  return `<h2>DeskMate ${esc(r.version)} for Windows</h2>
+  return `<h2>DeskMate ${esc(r.version)} for Windows (beta)</h2>
+<p><strong>This is a beta.</strong> It passed automated tests on Windows 11 and Windows Server, but it is new and few people have used it on their own PC. ${signed ? '' : 'It is not signed with a paid certificate, so Windows warns you the first time. '}Please <a href="https://github.com/${esc(repo)}/issues" rel="noopener">report problems</a>.</p>
 <p class="actions"><a class="btn primary big" href="${esc(x64.url)}" data-download data-arch="x64">Download for Windows</a>${arm64 ? `<a class="btn big" href="${esc(arm64.url)}" data-download data-arch="arm64">For ARM PCs</a>` : ''}</p>
 <p class="pc-warning" data-check="windows" hidden></p>
 <dl class="facts">
-${row('Latest stable version', esc(r.version))}
+${row('Latest version', esc(r.version))}
 ${row('Released', esc(longDate(r.date)))}
 ${row('Installer size', arm64 ? `${fileSize(x64.size)} (ARM: ${fileSize(arm64.size)})` : fileSize(x64.size))}
 ${row('Works on', esc(windowsName))}

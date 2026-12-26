@@ -35,7 +35,7 @@ test('before the first Windows release nothing pretends that there is one', () =
 test('a release for both systems offers each its own files', () => {
   const list = normalize([both('1.1.0')], repo), html = part(downloadPanel(list, repo, d), 'windows');
   for (const t of ['DeskMate-1.1.0-x64.exe', 'DeskMate-1.1.0-arm64.exe', '82 MB', 'version 1809', 'Not signed']) assert.ok(html.includes(t), t);
-  assert.doesNotMatch(html, /\.dmg/); assert.equal(soon(list), ''); assert.equal(available(list), 'DeskMate is currently available for macOS and Windows.'); assert.match(cta(list), /Download for Windows/);
+  assert.doesNotMatch(html, /\.dmg/); assert.equal(soon(list), ''); assert.equal(available(list), 'DeskMate is currently available for macOS, and as a beta for Windows.'); assert.match(cta(list), /Download for Windows/);
   const sums = part(checksum(list), 'windows'); assert.ok(sums.includes('c'.repeat(64)) && sums.includes('d'.repeat(64))); assert.match(sums, /Get-FileHash/); assert.match(history(list), /macOS and Windows/);
 });
 test('each system keeps its own newest version', () => {

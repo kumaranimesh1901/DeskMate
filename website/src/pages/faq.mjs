@@ -7,7 +7,7 @@ const qa = [
   ['What does it cost?', 'Nothing. There are no ads, accounts or purchases in the app. If you choose to connect an online AI service, that provider charges you directly.'],
   ['Why does my computer warn me when I open it?', 'macOS shows this for apps that Apple has not checked in advance, and Windows for apps from publishers it does not know. The <a href="/download/">download page</a> says whether the current version was checked, and shows how to open it.'],
   ['What happens to my photos?', 'They are read on your own computer and not uploaded. That only changes if you turn on one of the two optional AI services. The <a href="/privacy/">privacy policy</a> has the details.'],
-  ['Does it need the internet?', 'No. The app works offline. Only the optional AI services need a connection, and on Windows the daily look for a new version, which you can switch off.'],
+  ['Does it need the internet?', 'No. The app works offline. Only the optional AI services need a connection, and the daily look for a new version, which you can switch off.'],
   ['Can I have several characters at once?', 'On this website, yes. In the app, one character is on your desktop at a time, and you can switch whenever you like.'],
   ['It is in the way. What can I do?', 'Drag it aside, make it smaller or more transparent, or hide it from its icon in the menu bar or beside the clock.'],
   ['How do I update it?', 'DeskMate tells you when there is a new version (on a Mac from version 1.1.0). On a Mac, download it from this website and drag it onto Applications. On Windows, it is installed when you click. Your characters and settings are kept.'],
