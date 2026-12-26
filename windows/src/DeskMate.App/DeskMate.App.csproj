@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>DeskMate</AssemblyName>
+    <RootNamespace>DeskMate.App</RootNamespace>
+    <!-- Windows 10 version 1809. -->
+    <TargetFramework>net10.0-windows10.0.17763.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <UseWPF>true</UseWPF>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
+    <ApplicationIcon>Assets/DeskMate.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyTitle>DeskMate</AssemblyTitle>
+    <Description>A little companion for your desktop</Description>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- WPF0001: the built-in Fluent look is still marked as experimental. The Windows tests open every page with it. -->
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+    <EventSourceSupport>false</EventSourceSupport>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <TieredPGO>false</TieredPGO>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../DeskMate.Rendering/DeskMate.Rendering.csproj" />
+    <InternalsVisibleTo Include="DeskMate.Windows.Tests" />
+    <!-- Artwork and sounds are shared with the Mac app. -->
+    <Content Include="$(RepoRoot)app/Resources/**/*.webp;$(RepoRoot)app/Resources/**/*.json;$(RepoRoot)app/Resources/Sounds/*.wav">
+      <Link>%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Resource Include="Assets/DeskMate.png" />
+    <None Include="Assets/DeskMate.ico" />
+  </ItemGroup>
+</Project>
