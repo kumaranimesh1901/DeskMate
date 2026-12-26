@@ -40,6 +40,14 @@ public static class ImageFiles
         return new(b.Width, b.Height, straight.GetPixelSpan().ToArray());
     }
 
+    /// <summary>The pixels as Windows' own picture classes want them.</summary>
+    public static byte[] Bgra(SKBitmap b)
+    {
+        using var straight = new SKBitmap(new SKImageInfo(b.Width, b.Height, SKColorType.Bgra8888, SKAlphaType.Premul));
+        using (var p = b.PeekPixels()) p.ReadPixels(straight.Info, straight.GetPixels(), straight.RowBytes);
+        return straight.GetPixelSpan().ToArray();
+    }
+
     public static unsafe SKBitmap Bitmap(PixelImage p)
     {
         var b = new SKBitmap(new SKImageInfo(p.Width, p.Height, SKColorType.Bgra8888, SKAlphaType.Premul));

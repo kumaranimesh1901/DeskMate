@@ -9,6 +9,9 @@
     <UseWPF>true</UseWPF>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
+    <!-- The installer brings .NET along, already compiled for the processor, so that DeskMate starts quickly. -->
+    <PublishSelfContained>true</PublishSelfContained>
+    <PublishReadyToRun>true</PublishReadyToRun>
     <ApplicationIcon>Assets/DeskMate.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AssemblyTitle>DeskMate</AssemblyTitle>
@@ -27,11 +30,17 @@
     <ProjectReference Include="../DeskMate.Rendering/DeskMate.Rendering.csproj" />
     <InternalsVisibleTo Include="DeskMate.Windows.Tests" />
     <!-- Artwork and sounds are shared with the Mac app. -->
-    <Content Include="$(RepoRoot)app/Resources/**/*.webp;$(RepoRoot)app/Resources/**/*.json;$(RepoRoot)app/Resources/Sounds/*.wav">
+    <Content Include="$(RepoRoot)app/Resources/**/*.webp;$(RepoRoot)app/Resources/**/*.json;$(RepoRoot)app/Resources/**/*.wav">
       <Link>%(RecursiveDir)%(Filename)%(Extension)</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <!-- Only its face detector is used, so compiling all of it ahead of time would double its size for nothing. -->
+    <PublishReadyToRunExclude Include="Microsoft.Windows.SDK.NET.dll" />
     <Resource Include="Assets/DeskMate.png" />
     <None Include="Assets/DeskMate.ico" />
   </ItemGroup>
+  <!-- Debug symbols of the drawing library: 100 MB that nobody needs on their PC. -->
+  <Target Name="LeaveSymbolsOut" AfterTargets="ComputeResolvedFilesToPublishList">
+    <ItemGroup><ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(Extension)' == '.pdb'" /></ItemGroup>
+  </Target>
 </Project>

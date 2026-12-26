@@ -117,9 +117,23 @@ public sealed class CreationTests : IDisposable
     [Fact]
     public async Task FallsBackToThisPcAndSaysSo()
     {
-        var s = new CharacterGenerationService(new(new FakeWardrobe(), new WebpSheetWriter()), new(new FakeHttp(401, """{"error":{"message":"invalid x-api-key"}}"""), "bad", "m"), null, _ => null);
+        var s = new CharacterGenerationService(new(new FakeWardrobe(), new WebpSheetWriter()), new(new FakeHttp(401, """{"error":{"message":"invalid x-api-key"}}"""), "bad", "m"), null, _ => Task.FromResult(true), _ => null);
         var r = await s.Read([], () => Task.FromResult(new PhotoReading(Appearance.Placeholder, ReadingSource.OnDevice, [])), default);
         Assert.Equal(ReadingSource.OnDevice, r.Source); Assert.Contains("invalid x-api-key", r.Notes[0]);
+    }
+
+    [Fact]
+    public async Task NothingIsSentWithoutPermission()
+    {
+        var net = new FakeHttp(200, "{}");
+        var asked = new List<string>();
+        var s = new CharacterGenerationService(new(new FakeWardrobe(), new WebpSheetWriter()), new(net, "k", "m"), new(net, "k", "m", "https://images.test/v1"),
+            h => { asked.Add(h); return Task.FromResult(false); }, _ => null);
+        var r = await s.Read([1], () => Task.FromResult(new PhotoReading(Appearance.Placeholder, ReadingSource.OnDevice, [])), default);
+        var d = await s.Generate(Appearance.Placeholder, [1], dir, (_, _) => { }, default);
+        Assert.Equal(["api.anthropic.com", "images.test"], asked); Assert.Empty(net.Sent);
+        Assert.Contains("not sent", r.Notes[0]); Assert.Contains("not sent", d.Warnings[0]); Assert.False(d.HasPortrait);
+        CharacterGenerationService.ClearDrafts(dir); Assert.False(Directory.Exists(d.Folder));
     }
 
     [Theory]
@@ -186,7 +200,7 @@ public sealed class CreationTests : IDisposable
     {
         var look = Appearance.Placeholder with { HairStyle = HairStyle.Ponytail, Outfit = Outfit.Dress, Glasses = true, Top = Rgb.Of("AA3355") };
         var portrait = new PortraitService(new FakeHttp(500, "{}"), "k", "m", "https://x.test/v1");
-        var s = new CharacterGenerationService(new(new BundledWardrobe(Path.Combine(Fixtures.Resources, "Wardrobe")), new WebpSheetWriter()), null, portrait, ImageFiles.CleanPortrait);
+        var s = new CharacterGenerationService(new(new BundledWardrobe(Path.Combine(Fixtures.Resources, "Wardrobe")), new WebpSheetWriter()), null, portrait, _ => Task.FromResult(true), ImageFiles.CleanPortrait);
         var last = 0.0;
         var d = await s.Generate(look, [1], Path.Combine(dir, "work"), (_, x) => last = x, default);
         Assert.Equal(1, last); Assert.False(d.HasPortrait); Assert.Single(d.Warnings); Assert.Equal(20, d.Clips.Count);
@@ -206,7 +220,7 @@ public sealed class CreationTests : IDisposable
     [Fact]
     public async Task AFailedClipLeavesNothingBehind()
     {
-        var s = new CharacterGenerationService(new(new FakeWardrobe("walk"), new WebpSheetWriter()), null, null, _ => null);
+        var s = new CharacterGenerationService(new(new FakeWardrobe("walk"), new WebpSheetWriter()), null, null, _ => Task.FromResult(true), _ => null);
         await Assert.ThrowsAsync<GenerationException>(() => s.Generate(Appearance.Placeholder, null, dir, (_, _) => { }, default));
         Assert.Empty(Directory.EnumerateFileSystemEntries(dir));
     }
@@ -216,10 +230,12 @@ public sealed class CreationTests : IDisposable
     [InlineData("\"idle\": {", "\"../../../secret\": {")]
     [InlineData("\"width\": ", "\"width\": 99999")]
     [InlineData("\"frames\": ", "\"frames\": -")]
+    [InlineData("\"height\": ", "\"height\": -")]
+    [InlineData("\"walk\": ", "\"walk\": 9999")]
     [InlineData("\"kind\": \"custom\"", "\"kind\": \"builtIn\"")]
     public async Task TamperedCharactersAreIgnored(string from, string to)
     {
-        var s = new CharacterGenerationService(new(new FakeWardrobe(), new WebpSheetWriter()), null, null, _ => null);
+        var s = new CharacterGenerationService(new(new FakeWardrobe(), new WebpSheetWriter()), null, null, _ => Task.FromResult(true), _ => null);
         var library = new CharacterStorage(dir);
         var c = library.Save(await s.Generate(Appearance.Placeholder, null, Path.Combine(dir, "w"), (_, _) => { }, default), "A");
         var file = Path.Combine(library.FolderFor(c.Id), "character.json"); var text = File.ReadAllText(file); Assert.Contains(from, text);

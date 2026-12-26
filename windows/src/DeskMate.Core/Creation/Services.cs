@@ -140,6 +140,9 @@ public sealed class PortraitService(IHttpSender http, string key, string model, 
 {
     private const string Name = "The image service";
 
+    /// <summary>The server that receives the photo, or null when the address may not be used.</summary>
+    public string? Host => HostOf(baseUrl);
+
     /// <summary>The host a key belongs to, or null when the address may not be used.</summary>
     public static string? HostOf(string baseUrl) =>
         Uri.TryCreate(baseUrl.Trim(), UriKind.Absolute, out var u) && u.UserInfo.Length == 0 && (u.Scheme == Uri.UriSchemeHttps || (u.Scheme == Uri.UriSchemeHttp && u.IsLoopback)) ? u.Authority.ToLowerInvariant() : null;

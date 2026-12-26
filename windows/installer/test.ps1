@@ -1,0 +1,69 @@
+# Installs DeskMate like a person would, uses it, updates it and removes it again. For a throw-away computer only.
+#   ./test.ps1 -Installer DeskMate-1.1.0-x64.exe -Shots C:\shots
+param([Parameter(Mandatory)][string]$Installer, [string]$Shots = "$env:TEMP\shots", [int]$Seconds = 20)
+$ErrorActionPreference = 'Stop'
+New-Item $Shots -ItemType Directory -Force | Out-Null
+$folder = "$env:LOCALAPPDATA\Programs\DeskMate"; $exe = "$folder\DeskMate.exe"; $data = "$env:LOCALAPPDATA\DeskMate"
+$run = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
+$uninstall = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{5B0C3F7E-6E0B-4C57-9B1C-3B1E0A6D9F42}_is1'
+
+function Check($ok, $what) { if ($ok) { "  ok    $what" } else { throw "FAILED: $what" } }
+function Running { @(Get-Process DeskMate -ErrorAction SilentlyContinue) }
+function WaitFor([scriptblock]$f, $what, $limit = 30) { for ($i = 0; $i -lt $limit * 4; $i++) { if (& $f) { "  ok    $what"; return }; Start-Sleep -Milliseconds 250 }; throw "FAILED: $what" }
+function Shot($name) {
+    Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+    $b = [System.Windows.Forms.SystemInformation]::VirtualScreen
+    $bitmap = [System.Drawing.Bitmap]::new($b.Width, $b.Height); $g = [System.Drawing.Graphics]::FromImage($bitmap)
+    $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size); $bitmap.Save("$Shots\$name.jpg", [System.Drawing.Imaging.ImageFormat]::Jpeg); $g.Dispose(); $bitmap.Dispose()
+}
+function Setup($arguments) { $p = Start-Process $Installer $arguments -PassThru -Wait; Check ($p.ExitCode -eq 0) "the installer finishes (exit code $($p.ExitCode))" }
+
+"Windows $([Environment]::OSVersion.Version) $env:PROCESSOR_ARCHITECTURE, administrator: $(([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole('Administrators'))"
+"Install"
+Setup '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART'
+Check (Test-Path $exe) 'the app is in the user''s own folder'
+Check (Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\DeskMate.lnk") 'it is in the Start menu'
+Check ((Get-ItemProperty $uninstall).DisplayName -like 'DeskMate*') 'it is in the list of installed apps'
+Check ((Running).Count -eq 0) 'a silent installation starts nothing'
+
+"First start"
+$watch = [Diagnostics.Stopwatch]::StartNew()
+$p = Start-Process $exe -PassThru
+WaitFor { $p.Refresh(); $p.MainWindowHandle -ne 0 } 'the panel opens the first time'
+"  info  the panel was there after $($watch.ElapsedMilliseconds) ms"
+Start-Sleep 4; Shot 'first-start'
+Start-Process $exe -Wait; Start-Sleep 1
+Check ((Running).Count -eq 1) 'a second start does not open a second DeskMate'
+$p.CloseMainWindow() | Out-Null; Start-Sleep 2; $p.Refresh()
+Check (-not $p.HasExited) 'closing the panel keeps the character'
+
+"Everyday use for $Seconds seconds"
+Start-Sleep 3; $p.Refresh(); $cpu = $p.TotalProcessorTime; $handles = $p.HandleCount
+Start-Sleep $Seconds; $p.Refresh()
+$load = ($p.TotalProcessorTime - $cpu).TotalSeconds / $Seconds * 100
+"  info  {0:N1} % of one processor core, {1:N0} MB private memory, {2:N0} MB working set, {3} handles (before: {4})" -f $load, ($p.PrivateMemorySize64 / 1MB), ($p.WorkingSet64 / 1MB), $p.HandleCount, $handles
+Check ($load -lt 25) 'it is easy on the processor'
+Check ($p.PrivateMemorySize64 -lt 400MB) 'it is easy on the memory'
+Shot 'everyday'
+
+"Update while it runs"
+Setup '/SILENT /SUPPRESSMSGBOXES /NORESTART /RELAUNCH'
+WaitFor { (Running).Count -eq 1 -and (Running)[0].Id -ne $p.Id } 'the new version runs instead of the old one'
+Start-Sleep 3; $p = (Running)[0]
+Check ($p.MainWindowHandle -eq 0) 'the panel stays closed after an update'
+Check (Test-Path "$data\settings.json") 'the settings survived'
+Check (-not (Test-Path "$data\last-crash.txt")) 'nothing crashed'
+
+"Uninstall while it runs"
+Set-ItemProperty $run DeskMate "`"$exe`" --startup"
+cmdkey /generic:DeskMate/api.anthropic.com /user:DeskMate /pass:not-a-real-key | Out-Null
+$command = (Get-ItemProperty $uninstall).UninstallString.Trim('"')
+Start-Process $command '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -Wait
+WaitFor { -not (Test-Path $exe) } 'the app is gone'
+Check ((Running).Count -eq 0) 'it no longer runs'
+Check (-not (Get-ItemProperty $run).PSObject.Properties['DeskMate']) 'the startup entry is gone'
+Check (-not (cmdkey /list | Select-String 'DeskMate/')) 'the API keys are gone'
+Check (-not (Test-Path $uninstall)) 'it left the list of installed apps'
+Check (Test-Path "$data\settings.json") 'a silent removal keeps the user''s characters and settings'
+if (Test-Path $folder) { "  info  left in the folder: $((Get-ChildItem $folder -Recurse | Select-Object -First 5).Name -join ', ')" }
+'All good.'

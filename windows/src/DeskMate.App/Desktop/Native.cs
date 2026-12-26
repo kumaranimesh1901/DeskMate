@@ -88,6 +88,9 @@ internal static unsafe partial class Native
     [LibraryImport("user32")] public static partial nint RegisterPowerSettingNotification(nint h, in Guid setting, uint flags);
     [LibraryImport("user32")] [return: MarshalAs(UnmanagedType.Bool)] public static partial bool UnregisterPowerSettingNotification(nint h);
 
+    [LibraryImport("user32", EntryPoint = "FindWindowW", StringMarshalling = StringMarshalling.Utf16)] public static partial nint FindWindow(string cls, nint title);
+    [LibraryImport("user32", EntryPoint = "MessageBoxW", StringMarshalling = StringMarshalling.Utf16)] public static partial int MessageBox(nint h, string text, string title, uint type);
+
     [LibraryImport("user32")] public static partial nint CreatePopupMenu();
     [LibraryImport("user32")] [return: MarshalAs(UnmanagedType.Bool)] public static partial bool DestroyMenu(nint m);
     [LibraryImport("user32", EntryPoint = "AppendMenuW", StringMarshalling = StringMarshalling.Utf16)] [return: MarshalAs(UnmanagedType.Bool)] public static partial bool AppendMenu(nint m, uint flags, nint id, string? text);

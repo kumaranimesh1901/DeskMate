@@ -43,11 +43,11 @@ public sealed partial class CharacterStorage(string root)
             var c = JsonSerializer.Deserialize<DeskCharacter>(File.ReadAllBytes(file.FullName), Json.Options);
             // Names from the file become paths, so only plain ones are accepted.
             return c is not null && c.Id == Path.GetFileName(folder) && Guid.TryParseExact(c.Id, "D", out _) && c.Kind == CharacterKind.Custom
-                && c.SheetExtension is "webp" or "png" && c.Clips.ContainsKey("idle")
+                && c.SheetExtension is "webp" or "png" && IsSane(c) && c.Clips.ContainsKey("idle")
                 && c.Clips.All(p => ClipName().IsMatch(p.Key) && p.Value.IsSane && File.Exists(Path.Combine(folder, $"{p.Key}.{c.SheetExtension}")))
                 ? c with { Name = Clean(c.Name) } : null;
         }
-        catch (Exception e) when (e is IOException or JsonException or UnauthorizedAccessException or ArgumentException or NotSupportedException) { return null; }
+        catch (Exception e) when (e is IOException or JsonException or UnauthorizedAccessException or ArgumentException or NotSupportedException or NullReferenceException) { return null; }
     }
 
     public DeskCharacter Rename(DeskCharacter c, string name)
@@ -63,6 +63,14 @@ public sealed partial class CharacterStorage(string root)
         if (c.Kind != CharacterKind.Custom || !Guid.TryParseExact(c.Id, "D", out _)) return;      // never outside the library
         if (Directory.Exists(FolderFor(c.Id))) Directory.Delete(FolderFor(c.Id), recursive: true);
     }
+
+    /// <summary>Removes every photo character, also ones that no longer load.</summary>
+    public void DeleteAll() { if (Directory.Exists(root)) Directory.Delete(root, recursive: true); }
+
+    /// <summary>The numbers in character.json steer the engine, so none of them is trusted.</summary>
+    private static bool IsSane(DeskCharacter c) =>
+        c.Height is >= 20 and <= 1000 && c.Locomotion is { Walk: >= 1 and <= 2000, Run: >= 1 and <= 2000 }
+        && c.Personality is { Patience: >= 0.01 and <= 100, Talkativeness: >= 0.01 and <= 100, Pace: >= 0.01 and <= 100 } p && p.Likes.Values.All(v => v is >= 0 and <= 1000);
 
     private static void Write(DeskCharacter c, string folder) => AtomicFile.Write(Path.Combine(folder, "character.json"), JsonSerializer.SerializeToUtf8Bytes(c, Json.Options));
 

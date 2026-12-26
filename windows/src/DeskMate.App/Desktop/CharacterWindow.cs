@@ -63,6 +63,15 @@ internal sealed unsafe class CharacterWindow : IDisposable
         powerNotification = RegisterPowerSettingNotification(Handle, DisplayState, 0);
     }
 
+    /// <summary>Asks a running DeskMate of this user to close, and waits for it.</summary>
+    public static void CloseRunning()
+    {
+        if (FindWindow(ClassName, 0) is not (not 0 and var h)) return;
+        GetWindowThreadProcessId(h, out var pid);
+        try { using var p = System.Diagnostics.Process.GetProcessById((int)pid); PostMessage(h, WM_CLOSE, 0, 0); p.WaitForExit(8000); }
+        catch (ArgumentException) { }                       // it has just closed by itself
+    }
+
     // ---- Appearance ----
 
     public void Show(bool on)
