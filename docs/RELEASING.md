@@ -8,6 +8,13 @@ GitHub then tests the app, builds it on a Mac, makes the disk image, installs an
 
 Tick *Test release* to publish a version that the website does not show.
 
+## From test release to everyone
+
+1. Open the version under **Releases** and click **Edit**.
+2. Under **Release label** choose **Latest**, then click **Update release**.
+
+Visitors' browsers show the new version within about 10 minutes. The page itself still names the old version until the website is rebuilt: in Cloudflare open the Pages project, then **Deployments**, and retry the newest one.
+
 ## Optional: rebuild the website after each release
 
 Visitors' browsers already ask GitHub for the newest version. Rebuilding also updates the text that search engines read.
