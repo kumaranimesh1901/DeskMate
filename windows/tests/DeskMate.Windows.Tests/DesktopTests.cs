@@ -46,7 +46,7 @@ public sealed class DesktopTests(TestApp app)
         var (x, y) = Pixels(50);
         Win.SetCursorPos(x, y); app.Until(() => Win.WindowAt(x, y) == Handle, "the body can be clicked");
         Win.SetCursorPos(x + 75, y - 20); app.Until(() => Win.WindowAt(x + 75, y - 20) != Handle, "the space beside it cannot");
-        Assert.NotEqual(Handle, Win.WindowAt(x, y - 110));
+        app.Until(() => Win.WindowAt(x, y) != Handle && Win.WindowAt(x, y - 110) != Handle, "nothing catches clicks while the cursor is elsewhere, not even a speech bubble");
     }
 
     [Fact]

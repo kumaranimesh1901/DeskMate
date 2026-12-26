@@ -56,7 +56,7 @@ internal sealed unsafe class CharacterWindow : IDisposable
         }
         current = this;
         // A tool window has no taskbar button and is left out of Alt+Tab.
-        Handle = CreateWindowEx(WS_EX_LAYERED | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE | WS_EX_TOPMOST | WS_EX_TRANSPARENT, ClassName, "DeskMate", WS_POPUP, 0, 0, 1, 1, 0, 0, instance, 0);
+        Handle = CreateWindowEx(WS_EX_LAYERED | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE | WS_EX_TOPMOST | WS_EX_TRANSPARENT, ClassName, "DeskMate character", WS_POPUP, 0, 0, 1, 1, 0, 0, instance, 0);
         if (Handle == 0) throw new Win32Exception();
         screenDc = GetDC(0); memory = CreateCompatibleDC(screenDc);
         WTSRegisterSessionNotification(Handle, 0);

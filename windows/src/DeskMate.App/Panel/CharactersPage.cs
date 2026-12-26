@@ -56,7 +56,7 @@ internal sealed class CharactersPage : PanelPage
 
         var button = new Button
         {
-            Tag = c.Id, Width = 224, BorderThickness = new(active ? 2.5 : 1), Padding = new(active ? 10.5 : 12),
+            Tag = c.Id, Width = 208, BorderThickness = new(active ? 2.5 : 1), Padding = new(active ? 10.5 : 12),
             Content = Column(3, stage, Middle(Text(c.Name, "Subheading")), Middle(Text(c.Tagline, "Small")), Middle(Text(c.Personality.Summary, "Small"))),
             ToolTip = c.Personality.Summary,
         }.Styled("Tile").Named($"{c.Name}, {c.Tagline}{(active ? ", active" : "")}");

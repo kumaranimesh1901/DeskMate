@@ -11,6 +11,12 @@ trap {
     if (Test-Path "$data\last-crash.txt") { 'DeskMate''s own report:'; Get-Content "$data\last-crash.txt" -TotalCount 40 }
     Shot 'failure'; Write-Host $_; exit 1
 }
+Add-Type -Namespace Win -Name User -MemberDefinition @'
+[DllImport("user32", CharSet = CharSet.Unicode)] public static extern IntPtr FindWindow(string c, string title);
+[DllImport("user32")] public static extern bool PostMessage(IntPtr h, uint m, IntPtr w, IntPtr l);
+'@
+function Panel { [Win.User]::FindWindow([NullString]::Value, 'DeskMate') }
+function Character { [Win.User]::FindWindow('DeskMateCharacter', [NullString]::Value) }
 function Check($ok, $what) { if ($ok) { "  ok    $what" } else { throw "FAILED: $what" } }
 function Running { @(Get-Process DeskMate -ErrorAction SilentlyContinue) }
 function WaitFor([scriptblock]$f, $what, $limit = 30) { for ($i = 0; $i -lt $limit * 4; $i++) { if (& $f) { "  ok    $what"; return }; Start-Sleep -Milliseconds 250 }; throw "FAILED: $what" }
@@ -34,13 +40,13 @@ Check ((Running).Count -eq 0) 'a silent installation starts nothing'
 (New-Object -ComObject Shell.Application).MinimizeAll(); Start-Sleep 1
 $watch = [Diagnostics.Stopwatch]::StartNew()
 $p = Start-Process $exe -PassThru
-WaitFor { $p.Refresh(); $p.MainWindowHandle -ne 0 } 'the panel opens the first time'
+WaitFor { (Panel) -ne 0 } 'the panel opens the first time'
 "  info  the panel was there after $($watch.ElapsedMilliseconds) ms"
 Start-Sleep 4; Check (-not (Test-Path "$data\last-crash.txt")) 'nothing crashed'; Shot 'first-start'
 Start-Process $exe -Wait; Start-Sleep 1
 Check ((Running).Count -eq 1) 'a second start does not open a second DeskMate'
-$p.CloseMainWindow() | Out-Null; Start-Sleep 2; $p.Refresh()
-Check (-not $p.HasExited) 'closing the panel keeps the character'
+[Win.User]::PostMessage((Panel), 0x10, 0, 0) | Out-Null; Start-Sleep 2; $p.Refresh()
+Check ((Panel) -eq 0 -and -not $p.HasExited -and (Character) -ne 0) 'closing the panel keeps the character'
 
 "Everyday use for $Seconds seconds"
 Start-Sleep 3; $p.Refresh(); $cpu = $p.TotalProcessorTime; $handles = $p.HandleCount
@@ -55,7 +61,7 @@ Shot 'everyday'
 Setup '/SILENT /SUPPRESSMSGBOXES /NORESTART /RELAUNCH'
 WaitFor { (Running).Count -eq 1 -and (Running)[0].Id -ne $p.Id } 'the new version runs instead of the old one'
 Start-Sleep 3; $p = (Running)[0]
-Check ($p.MainWindowHandle -eq 0) 'the panel stays closed after an update'
+Check ((Panel) -eq 0 -and (Character) -ne 0) 'the panel stays closed after an update'
 Check (Test-Path "$data\settings.json") 'the settings survived'
 Check (-not (Test-Path "$data\last-crash.txt")) 'nothing crashed'
 

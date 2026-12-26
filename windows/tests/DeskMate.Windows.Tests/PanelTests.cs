@@ -67,7 +67,7 @@ public sealed class PanelTests(TestApp app)
                 Press(); Assert.True(old == app.Model.Settings && startup == app.Model.Startup.IsOn, name + " does not go back");
             }
             Assert.Equal(before, app.Model.Settings);
-            app.On(() => { foreach (var x in All<Slider>(Panel).ToList()) { var old = app.Model.Settings; x.Value = x.Maximum; Assert.NotEqual(old, app.Model.Settings); } });
+            app.On(() => { foreach (var x in All<Slider>(Panel).ToList()) { var old = app.Model.Settings; x.Value = x.Value == x.Maximum ? x.Minimum : x.Maximum; Assert.NotEqual(old, app.Model.Settings); } });
         }
         app.On(() => app.Model.SaveNow());
         Assert.Contains("\"characterSize\": 2", File.ReadAllText(Path.Combine(Services.AppPaths.Data, "settings.json")));

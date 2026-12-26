@@ -29,7 +29,15 @@ jobs:
           # NASA's portrait of Eileen Collins, in the public domain.
           curl.exe -sSfL --retry 3 -o "$env:RUNNER_TEMP/photo.png" https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/astronaut.png
           if ((Get-FileHash "$env:RUNNER_TEMP/photo.png").Hash -ne '88431cd9653ccd539741b555fb0a46b61558b301d4110412b5bc28b5e3ea6cb5') { throw 'This is another picture.' }
+      - name: Close Windows' own welcome screen
+        if: matrix.os == 'windows-11-arm'
+        run: |
+          # It covers the whole desktop of a new Windows 11.
+          New-Item HKLM:\SOFTWARE\Policies\Microsoft\Windows\OOBE -Force | Set-ItemProperty -Name DisablePrivacyExperience -Value 1 -Type DWord
+          Get-Process | Where-Object Name -Match 'WWAHost|CloudExperience|OOBE' | ForEach-Object { $_.Name; Stop-Process $_ -Force -ErrorAction SilentlyContinue }
+          Start-Sleep 5; (Get-Process | Where-Object SessionId -EQ (Get-Process -Id $PID).SessionId | ForEach-Object Name | Sort-Object -Unique) -join ' '
       - name: Test the app on a real desktop
+        timeout-minutes: 8
         working-directory: windows
         env: { DESKMATE_PHOTO: '${{ runner.temp }}/photo.png', DESKMATE_SHOTS: '${{ runner.temp }}/shots' }
         run: dotnet test tests/DeskMate.Windows.Tests --no-restore --logger "console;verbosity=normal"
@@ -64,7 +72,15 @@ jobs:
         with: { persist-credentials: false, sparse-checkout: windows/installer }
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with: { name: 'installer-${{ matrix.arch }}', path: '${{ runner.temp }}/installer' }
+      - name: Close Windows' own welcome screen
+        if: matrix.os == 'windows-11-arm'
+        run: |
+          # It covers the whole desktop of a new Windows 11.
+          New-Item HKLM:\SOFTWARE\Policies\Microsoft\Windows\OOBE -Force | Set-ItemProperty -Name DisablePrivacyExperience -Value 1 -Type DWord
+          Get-Process | Where-Object Name -Match 'WWAHost|CloudExperience|OOBE' | ForEach-Object { $_.Name; Stop-Process $_ -Force -ErrorAction SilentlyContinue }
+          Start-Sleep 5; (Get-Process | Where-Object SessionId -EQ (Get-Process -Id $PID).SessionId | ForEach-Object Name | Sort-Object -Unique) -join ' '
       - name: Install, use, update and remove it
+        timeout-minutes: 8
         run: windows/installer/test.ps1 -Installer (Get-Item "$env:RUNNER_TEMP/installer/*.exe").FullName -Shots "$env:RUNNER_TEMP/shots"
       - name: Pictures of the test
         if: always()

@@ -1,0 +1,53 @@
+# The oldest supported Windows. GitHub has no such machine, so this installs one in a virtual computer. It uses
+# Microsoft's free evaluation of Windows Server 2019, which is the same build as Windows 10 version 1809: 17763.
+name: Windows 1809
+on:
+  pull_request: { paths: ['windows/src/DeskMate.App/**', 'windows/installer/**', '.github/workflows/windows-1809.yml'] }
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: "windows-1809-${{ github.ref }}", cancel-in-progress: true }
+env: { DOTNET_NOLOGO: 'true', DOTNET_CLI_TELEMETRY_OPTOUT: 'true' }
+jobs:
+  files:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    defaults: { run: { shell: pwsh } }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - run: windows/build.ps1 -Arch x64
+      - name: Collect the tests and a .NET to run them with
+        run: |
+          $f = "$env:RUNNER_TEMP/files"; New-Item $f -ItemType Directory | Out-Null
+          dotnet publish windows/tests/DeskMate.Windows.Tests -c Release -r win-x64 --self-contained false -p:PublishReadyToRun=false -o $f/tests
+          if ($LASTEXITCODE) { exit 1 }
+          Copy-Item windows/out/DeskMate-*-x64.exe, windows/installer/test.ps1 $f
+          curl.exe -sSfL --retry 3 -o "$f/photo.png" https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/astronaut.png
+          curl.exe -sSfL --retry 3 -o "$env:RUNNER_TEMP/dotnet.zip" https://aka.ms/dotnet/10.0/dotnet-sdk-win-x64.zip
+          New-Item $f/dotnet -ItemType Directory | Out-Null; tar.exe -xf "$env:RUNNER_TEMP/dotnet.zip" -C $f/dotnet
+          Set-Location $f; tar.exe -a -cf "$env:RUNNER_TEMP/files.zip" *
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: files-1809, path: '${{ runner.temp }}/files.zip', retention-days: 3, compression-level: 0 }
+  test:
+    needs: files
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false, sparse-checkout: windows/installer }
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: files-1809 }
+      - name: Get Windows and QEMU
+        run: |
+          curl -sSfL --retry 3 -o "$RUNNER_TEMP/windows.iso" 'https://go.microsoft.com/fwlink/p/?LinkID=2195167&clcid=0x409&culture=en-us&country=US' & iso=$!
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends qemu-system-x86 qemu-utils genisoimage imagemagick > /dev/null
+          sudo chmod 666 /dev/kvm
+          wait $iso; ls -l "$RUNNER_TEMP/windows.iso"; sha256sum "$RUNNER_TEMP/windows.iso"
+      - name: Install Windows and test DeskMate in it
+        run: python3 windows/installer/vm/run.py "$RUNNER_TEMP/windows.iso" files.zip "$RUNNER_TEMP/results"
+      - name: Pictures of the test
+        if: always()
+        run: |
+          for f in "$RUNNER_TEMP"/results/*.jpg; do
+            echo "::group::picture $(basename "$f" .jpg)"; convert "$f" -resize '1000x>' -quality 70 jpg:- | base64 -w 8000 | sed "s/^/@@$(basename "$f" .jpg)@@/"; echo "::endgroup::"
+          done
