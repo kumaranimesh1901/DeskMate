@@ -11,6 +11,7 @@ const here = join(dirname(fileURLToPath(import.meta.url)), '..'), dist = join(he
 const config = JSON.parse(await readFile(join(here, 'site.config.json'), 'utf8')), env = process.env;
 
 const repo = env.GITHUB_REPOSITORY || config.repo || '';
+if (repo && !/^[\w.-]+\/[\w.-]+$/.test(repo)) throw new Error('repo has to look like owner/name');
 /** SITE_URL is for a custom domain. Otherwise Cloudflare tells the address: https://<build>.<project>.pages.dev */
 function siteUrl() {
   const own = env.SITE_URL || config.siteUrl;
