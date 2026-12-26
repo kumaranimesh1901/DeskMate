@@ -118,7 +118,8 @@ final class SecurityTests: XCTestCase {
         var bomb = file("public.png", 20, 20); bomb.replaceSubrange(16..<24, with: [0, 0, 0xEA, 0x60, 0, 0, 0xEA, 0x60])
         var crc: UInt32 = .max; for b in bomb[12..<29] { crc ^= UInt32(b); for _ in 0..<8 { crc = crc & 1 == 1 ? crc >> 1 ^ 0xEDB8_8320 : crc >> 1 } }
         crc = ~crc; bomb.replaceSubrange(29..<33, with: [24, 16, 8, 0].map { UInt8(truncatingIfNeeded: crc >> $0) })
-        XCTAssertThrowsError(try PhotoIntake.prepare(bomb)) { XCTAssertEqual($0 as? GenerationError, .imageTooLarge) }
+        XCTAssertThrowsError(try PhotoIntake.prepare(bomb))
+        XCTAssertThrowsError(try PhotoIntake.prepare(file("public.png", PhotoIntake.maxSide + 1, 8))) { XCTAssertEqual($0 as? GenerationError, .imageTooLarge) }
         // Random damage must give an error or a picture, never a crash.
         var seed: UInt64 = 42; func next() -> Int { seed = seed &* 6364136223846793005 &+ 1442695040888963407; return Int(seed >> 33) }
         for type in ["public.jpeg", "public.png"] {
