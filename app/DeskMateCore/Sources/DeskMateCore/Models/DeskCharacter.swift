@@ -22,7 +22,12 @@ public struct ClipInfo: Codable, Equatable, Sendable {
     /// Cell origin in sheet pixels, measured from the top left.
     public func cell(_ index: Int) -> (x: Int, y: Int) {
         let i = min(max(index, 0), max(frames - 1, 0))
-        return ((i % columns) * width, (i / columns) * height)
+        return ((i % max(columns, 1)) * width, (i / max(columns, 1)) * height)
+    }
+    /// Whether the numbers can be used without overflowing or asking for absurd amounts of memory.
+    var isSane: Bool {
+        (1...2048).contains(width) && (1...2048).contains(height) && (1...64).contains(columns) && (1...512).contains(frames)
+            && (0...240).contains(fps) && (-4096...4096).contains(anchorX) && (-4096...4096).contains(anchorY)
     }
     public var duration: Double { fps > 0 ? Double(frames) / fps : 0 }
 }

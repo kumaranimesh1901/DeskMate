@@ -72,7 +72,7 @@ The result is a cartoon with the person's colours, hairstyle and type of clothes
 
 ### Optional AI services
 
-Both are off by default. When one is on, your photo is sent to that service.
+Both are off by default. When one is on, DeskMate asks before it sends your photo to that service.
 
 | Service | What it adds | Set up in *Settings › Character creation* |
 |---|---|---|
@@ -114,7 +114,9 @@ Each frame, `DesktopController` passes the time, the cursor and the desktop to `
 
 **Permissions.** DeskMate needs none. It reads the position of windows, not their titles or contents.
 
-**Your files.** Settings and custom characters are in `~/Library/Application Support/DeskMate`.
+**Security.** The app runs in the App Sandbox with three abilities: its own files, reading a file the person picks, and outgoing connections (`Config/DeskMate.entitlements`). `Scripts/security-check.sh` runs before every disk image is made and fails if that changes. `Scripts/sandbox-test.sh` tries to break out. API requests don't follow redirects, and a key is only sent to the address it was entered for.
+
+**Your files.** Settings and custom characters are in `~/Library/Containers/com.deskmate.app/Data/Library/Application Support/DeskMate`. macOS moves them there from `~/Library/Application Support/DeskMate`, where version 1.0.0 kept them (`Config/container-migration.plist`).
 
 After adding or removing Swift files, add them in Xcode, or run `gem install xcodeproj && ruby Tools/make_xcodeproj.rb`.
 
@@ -149,7 +151,7 @@ cd ../.. && python3 Tools/pack_assets.py
 
 | Part | Checked | Not checked |
 |---|---|---|
-| Core package | Compiled with Swift 6.2 on Linux. 45 automated tests pass | On macOS |
+| Core package | Automated tests run on Linux and, in GitHub Actions, on macOS | |
 | Behaviour | Six simulated hours per character on two screens, with windows opening, closing and moving: no missing frames, never off screen | Feel on a real desktop |
 | Artwork | Looked at sheets of all built-in animations. `Tools/DeskSim` plays them on a drawn desktop | In SpriteKit |
 | Photo characters | Compositor run with the real wardrobe on Linux. Photo reading tested with drawn test images | Vision, HEIC writing, real photos |

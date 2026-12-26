@@ -25,7 +25,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
         return false
     }
 
-    func applicationWillTerminate(_ notification: Notification) { model.saveNow() }
+    func applicationWillTerminate(_ notification: Notification) { model.creation.reset(); model.saveNow() }
 
     // MARK: Control panel
 

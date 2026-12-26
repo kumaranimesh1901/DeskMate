@@ -24,7 +24,7 @@ binary="$app/Contents/MacOS/DeskMate"
 mkdir "$stage"
 ditto "$source_app" "$app"
 
-for part in Characters Wardrobe Sounds AppIcon.icns; do
+for part in Characters Wardrobe Sounds AppIcon.icns container-migration.plist; do
   [ -e "$app/Contents/Resources/$part" ] || fail "$part is missing from the app."
 done
 lipo "$binary" -verify_arch arm64 || fail "The app was not built for Apple Silicon."
@@ -36,11 +36,12 @@ if LC_ALL=C grep -aqF "$HOME/" "$binary"; then echo "warning: The app still cont
 # Changing the binary breaks its signature. An app with a broken one is reported as "damaged" and cannot be allowed.
 xattr -cr "$app"
 if [ -n "${SIGN_IDENTITY:-}" ]; then
-  codesign --force --options runtime --timestamp --sign "$SIGN_IDENTITY" "$app"
+  codesign --force --options runtime --entitlements Config/DeskMate.entitlements --timestamp --sign "$SIGN_IDENTITY" "$app"
 else
-  codesign --force --options runtime --sign - "$app"
+  codesign --force --options runtime --entitlements Config/DeskMate.entitlements --sign - "$app"
 fi
 codesign --verify --deep --strict "$app" || fail "The app's signature is not valid."
+Scripts/security-check.sh "$app" || fail "The app does not have the protections it should have."
 
 # The steps are only needed when macOS blocks the app.
 if [ -z "${NOTARY_PROFILE:-}" ]; then cp "Config/How to open DeskMate.txt" "$stage/"; fi

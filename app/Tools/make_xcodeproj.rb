@@ -28,7 +28,8 @@ resources = project.main_group.new_group('Resources', 'Resources')
 end
 config = project.main_group.new_group('Config', 'Config')
 config.new_reference('Info.plist')
-target.resources_build_phase.add_file_reference(config.new_reference('AppIcon.icns'))
+config.new_reference('DeskMate.entitlements')
+%w[AppIcon.icns container-migration.plist].each { |f| target.resources_build_phase.add_file_reference(config.new_reference(f)) }
 project.main_group.new_reference('README.md')
 
 # The local package with everything that does not need AppKit
@@ -50,6 +51,7 @@ target.build_configurations.each do |c|
     'INFOPLIST_FILE' => 'Config/Info.plist', 'GENERATE_INFOPLIST_FILE' => 'NO',
     'SWIFT_VERSION' => '5.0', 'MACOSX_DEPLOYMENT_TARGET' => '14.0',
     'CODE_SIGN_STYLE' => 'Automatic', 'CODE_SIGN_IDENTITY' => '-', 'ENABLE_HARDENED_RUNTIME' => 'YES',
+    'CODE_SIGN_ENTITLEMENTS' => 'Config/DeskMate.entitlements',   # the sandbox
     'COMBINE_HIDPI_IMAGES' => 'YES', 'LD_RUNPATH_SEARCH_PATHS' => ['$(inherited)', '@executable_path/../Frameworks']
   )
 end

@@ -1,6 +1,5 @@
 import AppKit
 import CoreVideo
-import ImageIO
 import UniformTypeIdentifiers
 import Vision
 import DeskMateCore
@@ -14,11 +13,7 @@ struct PreparedPhoto: @unchecked Sendable {      // CGImage is immutable
     init(url: URL) throws {
         let access = url.startAccessingSecurityScopedResource()
         defer { if access { url.stopAccessingSecurityScopedResource() } }
-        // The thumbnail call reads huge photos cheaply and applies the camera orientation.
-        let options: [CFString: Any] = [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceCreateThumbnailWithTransform: true, kCGImageSourceThumbnailMaxPixelSize: 1024]
-        guard let s = CGImageSourceCreateWithURL(url as CFURL, nil), let id = CGImageSourceGetType(s) as String?, let t = UTType(id), Self.types.contains(where: { t.conforms(to: $0) }),
-              let i = CGImageSourceCreateThumbnailAtIndex(s, 0, options as CFDictionary), let j = ImageFiles.encode(i, .jpeg, quality: 0.88) else { throw GenerationError.unreadableImage }
-        image = i; jpeg = j
+        (image, jpeg) = try PhotoIntake.prepare(PhotoIntake.read(url))
     }
 
     /// Finds the face and the person's outline with Apple's Vision framework, then reads the colours.

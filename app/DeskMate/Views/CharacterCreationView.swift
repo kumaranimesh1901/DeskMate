@@ -40,7 +40,7 @@ struct CharacterCreationView: View {
                 .multilineTextAlignment(.center).foregroundStyle(.secondary).frame(maxWidth: 420)
             Button("Choose Photo…") { creation.choosePhoto() }.buttonStyle(.borderedProminent).controlSize(.large)
             Text(model.settings.useClaudeAnalysis || model.settings.usePortraitGeneration
-                 ? "An online service is switched on in Settings, so the photo will be sent to it."
+                 ? "An online service is switched on in Settings. DeskMate asks before it sends the photo."
                  : "The photo stays on this Mac.")
                 .font(.caption).foregroundStyle(.secondary)
         }

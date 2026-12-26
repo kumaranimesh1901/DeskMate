@@ -13,6 +13,7 @@ final class DesktopController {
     private let sounds = SoundPlayer()
     private var companion: Companion?
     private var lastTick: TimeInterval?
+    private var pausedTimer: Timer?
     private var watchers: [NSObjectProtocol] = []
 
     init(model: AppModel) {
@@ -88,8 +89,19 @@ final class DesktopController {
         let s = model.settings
         if s.hidden { window.orderOut(nil) } else { window.orderFrontRegardless() }
         view.isPaused = s.hidden || s.paused || isScreenAsleep
-        if s.paused { window.ignoresMouseEvents = false }       // keep the menu reachable
+        // While paused there are no frames, but clicks beside the body must still reach what is behind it.
+        pausedTimer?.invalidate(); pausedTimer = nil
+        if s.paused, !s.hidden {
+            pausedTimer = .scheduledTimer(withTimeInterval: 0.1, repeats: true) { [weak self] _ in MainActor.assumeIsolated { self?.updateClickThrough() } }
+        }
         lastTick = nil
+    }
+
+    /// Clicks beside the body go to whatever is behind it.
+    private func updateClickThrough() {
+        let cursor = NSEvent.mouseLocation, origin = window.frame.origin
+        let touches = view.isDragging || scene.isBody(at: CGPoint(x: cursor.x - origin.x, y: cursor.y - origin.y))
+        if window.ignoresMouseEvents == touches { window.ignoresMouseEvents = !touches }
     }
 
     // MARK: The frame loop
@@ -110,9 +122,7 @@ final class DesktopController {
         let visible = NSScreen.screens.first { $0.frame.contains(out.position) }?.visibleFrame
         scene.show(out, origin: origin, screen: visible, asleep: companion.isAsleep)
 
-        // Clicks beside the body go to whatever is behind it.
-        let touches = view.isDragging || scene.isBody(at: CGPoint(x: cursor.x - origin.x, y: cursor.y - origin.y))
-        if window.ignoresMouseEvents == touches { window.ignoresMouseEvents = !touches }
+        updateClickThrough()
 
         // Sprites change 6 to 22 times a second, so only real movement needs 60.
         let rate = companion.needsSmoothMotion ? 60 : companion.isAsleep ? 10 : 24

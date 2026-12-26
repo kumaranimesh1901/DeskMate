@@ -25,6 +25,8 @@ final class CreationModel {
 
     @ObservationIgnored weak var model: AppModel?
     @ObservationIgnored private var prepared: PreparedPhoto?
+    /// Servers the person has allowed to receive the current photo.
+    @ObservationIgnored private var allowed: Set<String> = []
     @ObservationIgnored private var job: Task<Void, Never>?
     @ObservationIgnored private var previewJob: Task<Void, Never>?
     @ObservationIgnored private let assets = AnimationAssetService(source: BundledWardrobe(), writer: HEICSheetWriter())
@@ -67,7 +69,7 @@ final class CreationModel {
         let s = service(), look = look, jpeg = prepared?.jpeg
         job = Task {
             do {
-                let d = try await s.generate(look, jpeg: jpeg, workFolder: FileManager.default.temporaryDirectory.appendingPathComponent("DeskMate")) { step, x in
+                let d = try await s.generate(look, jpeg: jpeg, workFolder: AppPaths.drafts) { step, x in
                     Task { @MainActor [weak self] in if case .generating = self?.stage { self?.stage = .generating(step, x) } }
                 }
                 if Task.isCancelled { try? FileManager.default.removeItem(at: d.folder); return }
@@ -91,7 +93,7 @@ final class CreationModel {
 
     func reset() {
         job?.cancel(); previewJob?.cancel(); discardDraft()
-        stage = .empty; photo = nil; prepared = nil; notes = []; error = nil; preview = nil; name = ""
+        stage = .empty; photo = nil; prepared = nil; allowed = []; notes = []; error = nil; preview = nil; name = ""
     }
 
     private func discardDraft() { if case .review(let d) = stage { try? FileManager.default.removeItem(at: d.folder) } }
@@ -101,7 +103,21 @@ final class CreationModel {
         return CharacterGenerationService(
             assets: assets,
             claude: s.useClaudeAnalysis ? ClaudeAppearanceService(transport: net, key: keys?.secret(.claude) ?? "", model: s.claudeModel) : nil,
-            portrait: s.usePortraitGeneration ? PortraitService(transport: net, key: keys?.secret(.portrait) ?? "", model: s.portraitModel, baseURL: s.portraitBaseURL) : nil)
+            portrait: s.usePortraitGeneration ? PortraitService(transport: net, key: SecretName.portrait(for: s.portraitBaseURL).flatMap { keys?.secret($0) } ?? "", model: s.portraitModel, baseURL: s.portraitBaseURL) : nil,
+            mayUpload: { [weak self] host in await self?.askToUpload(host) ?? false })
+    }
+
+    /// Asked once for each photo and server.
+    private func askToUpload(_ host: String) -> Bool {
+        if allowed.contains(host) { return true }
+        guard !Task.isCancelled else { return false }
+        let a = NSAlert()
+        a.messageText = "Send this photo to \(host)?"
+        a.informativeText = "You turned this online service on in Settings. The provider receives the photo without its location data. If you don’t send it, DeskMate continues on this Mac."
+        a.addButton(withTitle: "Send Photo"); a.addButton(withTitle: "Don’t Send")
+        guard a.runModal() == .alertFirstButtonReturn else { return false }
+        allowed.insert(host)
+        return true
     }
 
     private func refreshPreview() {

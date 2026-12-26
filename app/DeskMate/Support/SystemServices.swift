@@ -7,7 +7,7 @@ import DeskMateCore
 /// API keys in the login keychain.
 struct KeychainStore: SecretStore {
     private func query(_ n: SecretName) -> [String: Any] {
-        [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: "com.deskmate.app", kSecAttrAccount as String: n.rawValue]
+        [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: "com.deskmate.app", kSecAttrAccount as String: n.account]
     }
 
     func secret(_ name: SecretName) -> String? {
@@ -19,7 +19,11 @@ struct KeychainStore: SecretStore {
 
     func setSecret(_ value: String?, for name: SecretName) throws {
         let v = value?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-        if v.isEmpty { SecItemDelete(query(name) as CFDictionary); return }
+        if v.isEmpty {
+            let status = SecItemDelete(query(name) as CFDictionary)
+            guard status == errSecSuccess || status == errSecItemNotFound else { throw refused(status) }
+            return
+        }
         let data = [kSecValueData as String: Data(v.utf8)]
         var status = SecItemUpdate(query(name) as CFDictionary, data as CFDictionary)
         if status == errSecItemNotFound {
@@ -27,7 +31,22 @@ struct KeychainStore: SecretStore {
             q[kSecAttrAccessible as String] = kSecAttrAccessibleWhenUnlockedThisDeviceOnly
             status = SecItemAdd(q as CFDictionary, nil)
         }
-        guard status == errSecSuccess else { throw NSError(domain: NSOSStatusErrorDomain, code: Int(status), userInfo: [NSLocalizedDescriptionKey: "The Keychain refused the key (\(status))."]) }
+        guard status == errSecSuccess else { throw refused(status) }
+    }
+
+    /// Every key DeskMate ever saved, also for addresses that are no longer in use.
+    func removeAll() throws {
+        let all: [String: Any] = [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: "com.deskmate.app"]
+        // The login keychain deletes one match at a time.
+        for _ in 0..<100 {
+            let status = SecItemDelete(all as CFDictionary)
+            if status == errSecItemNotFound { return }
+            guard status == errSecSuccess else { throw refused(status) }
+        }
+    }
+
+    private func refused(_ status: OSStatus) -> NSError {
+        NSError(domain: NSOSStatusErrorDomain, code: Int(status), userInfo: [NSLocalizedDescriptionKey: "The Keychain refused the change (\(status))."])
     }
 }
 

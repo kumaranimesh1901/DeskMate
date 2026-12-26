@@ -24,12 +24,9 @@ public struct PortraitService: Sendable {
     }
 
     func request(jpeg: Data, appearance: Appearance) throws -> URLRequest {
-        let base = baseURL.trimmingCharacters(in: CharacterSet(charactersIn: "/ "))
-        guard let url = URL(string: base + "/images/edits"), let host = url.host else { throw GenerationError.insecureEndpoint }
-        let local = ["localhost", "127.0.0.1", "::1"].contains(host)
-        guard url.scheme == "https" || (url.scheme == "http" && local) else { throw GenerationError.insecureEndpoint }
-        guard !key.isEmpty || local else { throw GenerationError.missingKey("image generation") }
-        var r = URLRequest(url: url, timeoutInterval: 300)
+        let address = try ServiceAddress(baseURL)
+        guard !key.isEmpty || address.isLocal else { throw GenerationError.missingKey("image generation") }
+        var r = URLRequest(url: address.url.appendingPathComponent("images/edits"), timeoutInterval: 300)
         r.httpMethod = "POST"
         r.setValue("application/json", forHTTPHeaderField: "Content-Type")
         if !key.isEmpty { r.setValue("Bearer \(key)", forHTTPHeaderField: "Authorization") }
@@ -45,7 +42,15 @@ public struct PortraitService: Sendable {
         let (data, status) = try await transport.send(request(jpeg: jpeg, appearance: appearance))
         guard status == 200 else { throw serviceError("The image service", data, status) }
         guard let o = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any], let b64 = (o["data"] as? [[String: Any]])?.first?["b64_json"] as? String,
-              let png = Data(base64Encoded: b64), !png.isEmpty else { throw GenerationError.badResponse("The image service") }
+              let png = Data(base64Encoded: b64), Self.isPNG(png) else { throw GenerationError.badResponse("The image service") }
         return png
+    }
+
+    /// The picture comes from outside and is opened by the system's image code, so anything but a PNG of a sensible size stops here.
+    static func isPNG(_ d: Data) -> Bool {
+        let b = [UInt8](d.prefix(24))
+        guard b.count == 24, PhotoIntake.format(of: d) == .png, Array(b[12..<16]) == Array("IHDR".utf8) else { return false }
+        func number(_ i: Int) -> Int { b[i..<i + 4].reduce(0) { $0 << 8 | Int($1) } }
+        return (1...4096).contains(number(16)) && (1...4096).contains(number(20))
     }
 }
