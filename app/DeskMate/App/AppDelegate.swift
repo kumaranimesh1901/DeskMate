@@ -18,6 +18,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
         model.openPanel = { [weak self] section in self?.showPanel(section) }
         desktop.start()
         if model.isFirstLaunch { showPanel(.characters) }
+        model.lookForUpdatesDaily()
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
@@ -70,6 +71,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
     func menuNeedsUpdate(_ menu: NSMenu) {
         menu.removeAllItems()
         menu.addItem(ActionMenuItem("Open DeskMate", symbol: "macwindow") { [weak self] in self?.showPanel(nil) })
+        if let v = model.newVersion {
+            menu.addItem(ActionMenuItem("DeskMate \(v.version) Is Available…", symbol: "arrow.down.circle") { [weak self] in self?.showPanel(.settings) })
+        }
         menu.addItem(.separator())
         for item in CharacterMenu.items(model) { menu.addItem(item) }
     }

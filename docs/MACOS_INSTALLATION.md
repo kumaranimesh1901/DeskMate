@@ -15,6 +15,6 @@ shasum -a 256 ~/Downloads/DeskMate-<version>.dmg
 
 **Start with your Mac:** in DeskMate, *Settings › Launch at startup*. If macOS asks, allow it in *System Settings › General › Login Items*.
 
-**Update:** download the new version and drag it onto *Applications*. Characters and settings are kept.
+**Update:** once a day DeskMate asks GitHub for the newest version number and shows a new version in its menu and under *Settings › Updates*. You can switch that off there. Download the new version and drag it onto *Applications*. Characters and settings are kept.
 
 **Remove:** choose *Settings › Delete All My Data* if you want to remove your characters, settings and keys too. Then quit DeskMate and move it to the Trash.

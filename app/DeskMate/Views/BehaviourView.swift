@@ -13,6 +13,12 @@ struct BehaviourView: View {
                     .disabled(!model.settings.randomActivities)
                 SliderRow("Idle time between activities", $model.settings.idleDuration, 2...60) { "about \(Int($0)) s" }
                     .disabled(!model.settings.randomActivities)
+                SliderRow("Movement frequency", $model.settings.movementFrequency, 0...3, label: Self.amount)
+                    .disabled(!model.settings.randomActivities)
+                    .help("How often it walks, runs or climbs onto windows")
+                SliderRow("Animation frequency", $model.settings.animationFrequency, 0...3, label: Self.amount)
+                    .disabled(!model.settings.randomActivities)
+                    .help("How often it dances, waves and does other things in one place")
             }
             Section("Movement") {
                 SliderRow("Movement speed", $model.settings.movementSpeed, 0.5...2) { String(format: "%.1f×", $0) }
@@ -26,6 +32,8 @@ struct BehaviourView: View {
                     Text("React to the cursor")
                     Text("Characters look at the cursor when it moves nearby.")
                 }
+                SliderRow("Sensitivity", $model.settings.interactionSensitivity, 0.25...3) { $0 < 0.7 ? "Calm" : $0 < 1.5 ? "Normal" : "Curious" }
+                    .disabled(!model.settings.cursorInteraction)
             }
             if let c = model.active {
                 Section("\(c.name)'s personality") {
@@ -38,6 +46,8 @@ struct BehaviourView: View {
         }
         .formStyle(.grouped)
     }
+
+    private static func amount(_ x: Double) -> String { x < 0.05 ? "Never" : x < 0.7 ? "Seldom" : x < 1.5 ? "Normal" : "Often" }
 }
 
 struct SliderRow: View {

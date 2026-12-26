@@ -10,7 +10,7 @@ const qa = [
   ['Does it need the internet?', 'No. The app works offline. Only the optional AI services need a connection, and on Windows the daily look for a new version, which you can switch off.'],
   ['Can I have several characters at once?', 'On this website, yes. In the app, one character is on your desktop at a time, and you can switch whenever you like.'],
   ['It is in the way. What can I do?', 'Drag it aside, make it smaller or more transparent, or hide it from its icon in the menu bar or beside the clock.'],
-  ['How do I update it?', 'On a Mac, download the new version from this website and drag it onto Applications. On Windows, DeskMate tells you and installs it when you click. Your characters and settings are kept.'],
+  ['How do I update it?', 'DeskMate tells you when there is a new version (on a Mac from version 1.1.0). On a Mac, download it from this website and drag it onto Applications. On Windows, it is installed when you click. Your characters and settings are kept.'],
   ['How do I remove it?', 'On a Mac, quit it, then move it from Applications to the Trash. On Windows, uninstall it under Settings › Apps. The <a href="/docs/#remove">documentation</a> explains how to delete your characters too.'],
 ];
 export const body = ({ slot }) => `<div class="page-head"><div class="wrap"><h1>Good questions</h1><p class="lead">And short answers.</p></div></div>

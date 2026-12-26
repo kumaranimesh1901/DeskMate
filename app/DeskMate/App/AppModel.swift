@@ -130,6 +130,33 @@ final class AppModel {
         desktop?.setFollowsCursor(on)
     }
 
+    // MARK: Updates
+
+    static let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
+    private(set) var newVersion: NewVersion?
+    private(set) var updateStatus: String?
+    private(set) var isLookingForUpdate = false
+
+    /// Looks shortly after the start and then once a day, as long as the setting is on.
+    func lookForUpdatesDaily() {
+        Task { [weak self] in
+            try? await Task.sleep(for: .seconds(30))
+            while let self {
+                if self.settings.checkForUpdates { await self.lookForUpdate(quietly: true) }
+                try? await Task.sleep(for: .seconds(86_400))
+            }
+        }
+    }
+
+    func lookForUpdate(quietly: Bool = false) async {
+        guard !isLookingForUpdate else { return }
+        isLookingForUpdate = true; defer { isLookingForUpdate = false }
+        do {
+            newVersion = try await NewVersion.check(current: Self.version)
+            updateStatus = newVersion == nil ? "This is the newest version." : nil
+        } catch { if !quietly { updateStatus = "GitHub could not be reached. Try again later." } }
+    }
+
     // MARK: Settings
 
     private func settingsChanged(_ old: AppSettings) {

@@ -107,7 +107,7 @@ public sealed class DesktopTests(TestApp app)
         Calm();
         foreach (var s in new[] { app.Model.Settings with { Hidden = true }, app.Model.Settings with { Paused = true } })
         {
-            app.On(() => app.Model.Settings = s); Thread.Sleep(200);
+            app.On(() => app.Model.Settings = s); Thread.Sleep(1000);     // .NET compiles in the background for a moment
             var (before, cpu) = (Desktop.Drawn, Process.GetCurrentProcess().TotalProcessorTime);
             Thread.Sleep(2000);
             Assert.Equal(before, Desktop.Drawn); Assert.False(Desktop.IsRunning);

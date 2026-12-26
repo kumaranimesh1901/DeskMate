@@ -5,7 +5,7 @@ on:
   pull_request: { paths: ['windows/src/DeskMate.App/**', 'windows/installer/**', '.github/workflows/windows-1809.yml'] }
   workflow_dispatch:
 permissions: { contents: read }
-concurrency: { group: "windows-1809-${{ github.ref }}", cancel-in-progress: true }
+concurrency: { group: "windows-1809-${{ github.ref }}", cancel-in-progress: false }
 env: { DOTNET_NOLOGO: 'true', DOTNET_CLI_TELEMETRY_OPTOUT: 'true' }
 jobs:
   files:

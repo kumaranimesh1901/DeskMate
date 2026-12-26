@@ -9,6 +9,12 @@ public struct AppSettings: Codable, Equatable, Sendable {
     public var movementSpeed = 1.0          // 0.5...2
     public var idleDuration = 8.0           // seconds between activities, 2...60
     public var activityFrequency = 1.0      // 0.25...3
+    /// How attractive walks, runs and window seats are, compared with staying in place.
+    public var movementFrequency = 1.0      // 0...3
+    /// How attractive dancing, waving and other activities in one place are.
+    public var animationFrequency = 1.0     // 0...3
+    /// How easily the cursor gets attention.
+    public var interactionSensitivity = 1.0 // 0.25...3
     // Look and sound
     public var alwaysOnTop = true
     public var characterSize = 1.0          // 0.6...2
@@ -18,6 +24,8 @@ public struct AppSettings: Codable, Equatable, Sendable {
     // Session
     public var paused = false
     public var hidden = false
+    // Updates
+    public var checkForUpdates = true
     // Character creation. API keys are not stored here, they live in the Keychain.
     public var useClaudeAnalysis = false
     public var claudeModel = "claude-opus-5-6"
@@ -40,6 +48,9 @@ public struct AppSettings: Codable, Equatable, Sendable {
         movementSpeed = num(.movementSpeed, d.movementSpeed, 0.5...2)
         idleDuration = num(.idleDuration, d.idleDuration, 2...60)
         activityFrequency = num(.activityFrequency, d.activityFrequency, 0.25...3)
+        movementFrequency = num(.movementFrequency, d.movementFrequency, 0...3)
+        animationFrequency = num(.animationFrequency, d.animationFrequency, 0...3)
+        interactionSensitivity = num(.interactionSensitivity, d.interactionSensitivity, 0.25...3)
         alwaysOnTop = get(.alwaysOnTop, d.alwaysOnTop)
         characterSize = num(.characterSize, d.characterSize, 0.6...2)
         characterOpacity = num(.characterOpacity, d.characterOpacity, 0.3...1)
@@ -47,6 +58,7 @@ public struct AppSettings: Codable, Equatable, Sendable {
         speechBubbles = get(.speechBubbles, d.speechBubbles)
         paused = get(.paused, d.paused)
         hidden = get(.hidden, d.hidden)
+        checkForUpdates = get(.checkForUpdates, d.checkForUpdates)
         useClaudeAnalysis = get(.useClaudeAnalysis, d.useClaudeAnalysis)
         claudeModel = get(.claudeModel, d.claudeModel)
         usePortraitGeneration = get(.usePortraitGeneration, d.usePortraitGeneration)

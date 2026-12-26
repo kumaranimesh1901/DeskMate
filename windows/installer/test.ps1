@@ -51,12 +51,14 @@ Check ((Running).Count -eq 1) 'a second start does not open a second DeskMate'
 Check ((Panel) -eq 0 -and -not $p.HasExited -and (Character) -ne 0) 'closing the panel keeps the character'
 
 "Everyday use for $Seconds seconds"
-Start-Sleep 3; $p.Refresh(); $cpu = $p.TotalProcessorTime; $handles = $p.HandleCount
+Start-Sleep 30                                  # the look for updates and .NET's compiling are over by then
+$p.Refresh(); $cpu = $p.TotalProcessorTime; $handles = $p.HandleCount
 Start-Sleep $Seconds; $p.Refresh()
 $load = ($p.TotalProcessorTime - $cpu).TotalSeconds / $Seconds * 100
 "  info  {0:N1} % of one processor core, {1:N0} MB private memory, {2:N0} MB working set, {3} handles (before: {4})" -f $load, ($p.PrivateMemorySize64 / 1MB), ($p.WorkingSet64 / 1MB), $p.HandleCount, $handles
 Check ($load -lt 25) 'it is easy on the processor'
 Check ($p.PrivateMemorySize64 -lt 400MB) 'it is easy on the memory'
+Check ($p.HandleCount -lt $handles + 50) 'it gives back what it borrows from Windows'
 Shot 'everyday'
 
 "Update while it runs"
@@ -68,6 +70,7 @@ Check (Test-Path "$data\settings.json") 'the settings survived'
 Check (-not (Test-Path "$data\last-crash.txt")) 'nothing crashed'
 
 "Uninstall while it runs"
+if (-not (Test-Path $run)) { New-Item $run | Out-Null }          # a new user has none
 Set-ItemProperty $run DeskMate "`"$exe`" --startup"
 cmdkey /generic:DeskMate/api.anthropic.com /user:DeskMate /pass:not-a-real-key | Out-Null
 $command = (Get-ItemProperty $uninstall).UninstallString.Trim('"')

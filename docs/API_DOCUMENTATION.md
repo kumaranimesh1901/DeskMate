@@ -41,6 +41,12 @@ The signature is ECDSA P-256 with SHA-256 over the exact bytes of the file, in D
 
 The address of the installer is put together by the app. A download can't change it.
 
+## Looking for updates (Mac)
+
+`GET https://api.github.com/repos/kumaranimesh1901/DeskMate/releases/latest`. The app compares the version number, shows the release notes as plain text and opens the download page of the website. It never downloads or starts anything: the sandbox doesn't allow it, and the address of the page is fixed in the app.
+
+Code: `NewVersion` in `DeskMateCore`.
+
 ## Files on the computer
 
 | | Mac (sandbox) | Windows |
