@@ -14,6 +14,19 @@ trap {
 Add-Type -Namespace Win -Name User -MemberDefinition @'
 [DllImport("user32", CharSet = CharSet.Unicode)] public static extern IntPtr FindWindow(string c, string title);
 [DllImport("user32")] public static extern bool PostMessage(IntPtr h, uint m, IntPtr w, IntPtr l);
+[DllImport("user32")] public static extern bool IsWindowVisible(IntPtr h);
+[StructLayout(LayoutKind.Sequential)] public struct Rect { public int Left, Top, Right, Bottom; }
+[DllImport("user32")] public static extern bool GetWindowRect(IntPtr h, out Rect r);
+[DllImport("user32")] public static extern int GetSystemMetrics(int i);
+// DEVMODEW, of which only the size of the picture matters here.
+[DllImport("user32", CharSet = CharSet.Unicode)] static extern bool EnumDisplaySettingsW(string device, int mode, byte[] m);
+[DllImport("user32", CharSet = CharSet.Unicode)] static extern int ChangeDisplaySettingsW(byte[] m, uint flags);
+public static int Resolution(int width, int height) {
+    var m = new byte[220]; BitConverter.GetBytes((ushort)220).CopyTo(m, 68);
+    for (int i = 0; EnumDisplaySettingsW(null, i, m); i++)
+        if (BitConverter.ToInt32(m, 172) == width && BitConverter.ToInt32(m, 176) == height) return ChangeDisplaySettingsW(m, 0);
+    return -99;
+}
 '@
 function Panel { [Win.User]::FindWindow([NullString]::Value, 'DeskMate') }
 function Character { [Win.User]::FindWindow('DeskMateCharacter', [NullString]::Value) }
@@ -60,6 +73,28 @@ Check ($load -lt 25) 'it is easy on the processor'
 Check ($p.PrivateMemorySize64 -lt 400MB) 'it is easy on the memory'
 Check ($p.HandleCount -lt $handles + 50) 'it gives back what it borrows from Windows'
 Shot 'everyday'
+
+"Full screen"
+$film = Start-Process powershell -PassThru -NoNewWindow -ArgumentList '-NoProfile', '-Command', @'
+Add-Type -AssemblyName System.Windows.Forms; $f = [System.Windows.Forms.Form]::new(); $f.FormBorderStyle = 'None'; $f.WindowState = 'Maximized'; $f.TopMost = $true; $f.Text = 'Film'
+$f.Add_Shown({ $f.Activate() }); [System.Windows.Forms.Application]::Run($f)
+'@
+$null = $film.Handle
+WaitFor { -not [Win.User]::IsWindowVisible((Character)) } 'the character leaves while something fills the screen'
+Stop-Process $film
+WaitFor { [Win.User]::IsWindowVisible((Character)) } 'and comes back afterwards'
+
+"Another resolution"
+$old = [Win.User]::GetSystemMetrics(0), [Win.User]::GetSystemMetrics(1)
+$new = if ($old[0] -eq 1280) { 1024, 768 } else { 1280, 720 }
+$answer = [Win.User]::Resolution($new[0], $new[1])
+if ($answer -ne 0) { "  info  this display cannot change its resolution ($answer)" }
+else {
+    Start-Sleep 6; $r = [Win.User+Rect]::new(); [Win.User]::GetWindowRect((Character), [ref]$r) | Out-Null
+    "  info  $($old -join ' x ') became $($new -join ' x '), the character is at $($r.Left), $($r.Top) to $($r.Right), $($r.Bottom)"
+    Check (($r.Left + $r.Right) / 2 -ge 0 -and ($r.Left + $r.Right) / 2 -le $new[0] -and $r.Bottom -gt $new[1] / 2 -and $r.Top -lt $new[1]) 'the character is still on the screen'
+    Shot 'resolution'; [Win.User]::Resolution($old[0], $old[1]) | Out-Null; Start-Sleep 3
+}
 
 "Update while it runs"
 Setup '/SILENT /SUPPRESSMSGBOXES /NORESTART /RELAUNCH'

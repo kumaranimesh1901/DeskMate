@@ -11,5 +11,5 @@ const windows = Object.fromEntries(['x64', 'arm64'].map((arch) => {
   return [arch, { name, size: data.length, sha256: createHash('sha256').update(data).digest('hex') }];
 }));
 // The app shows plain text.
-const notes = readFileSync(new URL(`../release-notes/${version}.md`, import.meta.url), 'utf8').replace(/<!--[\s\S]*?-->/g, '').replace(/^#+\s*/gm, '').replace(/\*\*|`/g, '').replace(/^- /gm, '• ').trim();
+const notes = readFileSync(new URL(`../release-notes/${version}.md`, import.meta.url), 'utf8').replace(/^#+\s*/gm, '').replace(/\*\*|`/g, '').replace(/^- /gm, '• ').trim();
 process.stdout.write(`${JSON.stringify({ version, published: new Date().toISOString().slice(0, 10), minimumWindows: '10.0.17763', notes, windows }, null, 2)}\n`);

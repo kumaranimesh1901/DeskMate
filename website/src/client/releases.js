@@ -27,7 +27,7 @@ export function normalize(list, repo) {
       version: String(r.tag_name).replace(/^v/, ''),
       date: r.published_at,
       page: `https://github.com/${repo}/releases/tag/${encodeURIComponent(r.tag_name)}`,
-      notes: String(r.body ?? '').replace(/<!--[\s\S]*?-->/g, '').trim(),
+      notes: withoutComments(String(r.body ?? '')).trim(),
       file: file(dmg, f.sha256) ?? null,
       windows: x64 ? { x64: file(x64), arm64: file(arm64) ?? null, signed: f.windows?.signed === true } : null,
       minimumMacOS: typeof f.minimumMacOS === 'string' ? f.minimumMacOS : null,
@@ -36,6 +36,9 @@ export function normalize(list, repo) {
     };
   }).filter(Boolean).sort((a, b) => compareVersions(b.version, a.version));
 }
+
+/** Everything from an opening mark to its closing mark goes, or to the end when there is none. */
+const withoutComments = (s) => s.split('<!--').map((part, i) => i ? part.split('-->').slice(1).join('-->') : part).join('');
 
 export function compareVersions(a, b) {
   const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number);

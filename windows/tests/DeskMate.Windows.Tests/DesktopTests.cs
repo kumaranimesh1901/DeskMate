@@ -104,6 +104,7 @@ public sealed class DesktopTests(TestApp app)
     [Fact]
     public void HiddenAndPausedCharactersCostNothing()
     {
+        app.On(() => app.Panel.Window?.Close());            // its gallery moves too
         Calm();
         foreach (var s in new[] { app.Model.Settings with { Hidden = true }, app.Model.Settings with { Paused = true } })
         {
