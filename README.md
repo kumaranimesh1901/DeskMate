@@ -66,7 +66,7 @@ flowchart LR
 ## Known limits
 
 - Neither app is signed with a paid certificate, so both systems warn the first time. The website explains what to do.
-- The Windows version is a beta. It has been tested automatically, but not yet by many people on their own PC.
+- The Windows version is a beta. It has been tested automatically on real Windows systems, but not yet by a person on their own PC.
 - Intel Macs are not supported.
 
 ---

@@ -127,7 +127,7 @@ function windowsPanel(releases, repo) {
   }
   const { x64, arm64, signed } = r.windows, count = [x64, arm64].reduce((n, f) => (f?.downloads == null ? n : (n ?? 0) + f.downloads), null);
   return `<h2>DeskMate ${esc(r.version)} for Windows (beta)</h2>
-<p><strong>This is a beta.</strong> It passed automated tests on Windows 11 and Windows Server, but it is new and few people have used it on their own PC. ${signed ? '' : 'It is not signed with a paid certificate, so Windows warns you the first time. '}Please <a href="https://github.com/${esc(repo)}/issues" rel="noopener">report problems</a>.</p>
+<p><strong>This is a beta.</strong> It passed automated tests on Windows 11 and Windows Server, but it has not been tried by a person on their own PC yet. ${signed ? '' : 'It is not signed with a paid certificate, so Windows warns you the first time. '}Please <a href="https://github.com/${esc(repo)}/issues" rel="noopener">report problems</a>.</p>
 <p class="actions"><a class="btn primary big" href="${esc(x64.url)}" data-download data-arch="x64">Download for Windows</a>${arm64 ? `<a class="btn big" href="${esc(arm64.url)}" data-download data-arch="arm64">For ARM PCs</a>` : ''}</p>
 <p class="pc-warning" data-check="windows" hidden></p>
 <dl class="facts">
