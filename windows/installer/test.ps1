@@ -26,7 +26,9 @@ function Shot($name) {
     $bitmap = [System.Drawing.Bitmap]::new($b.Width, $b.Height); $g = [System.Drawing.Graphics]::FromImage($bitmap)
     $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size); $bitmap.Save("$Shots\$name.jpg", [System.Drawing.Imaging.ImageFormat]::Jpeg); $g.Dispose(); $bitmap.Dispose()
 }
-function Setup($arguments) { $p = Start-Process $Installer $arguments -PassThru -Wait; Check ($p.ExitCode -eq 0) "the installer finishes (exit code $($p.ExitCode))" }
+function Setup($arguments) { # -Wait would also wait for the DeskMate that the installer starts.
+    $p = Start-Process $Installer $arguments -PassThru; $null = $p.Handle; if (-not $p.WaitForExit(180000)) { throw 'FAILED: the installer takes too long' }
+    Check ($p.ExitCode -eq 0) "the installer finishes (exit code $($p.ExitCode))" }
 
 "Windows $([Environment]::OSVersion.Version) $env:PROCESSOR_ARCHITECTURE, administrator: $(([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole('Administrators'))"
 "Install"

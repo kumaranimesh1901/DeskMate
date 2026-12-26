@@ -1,19 +1,20 @@
 # Builds DeskMate for Windows and its installer:  ./build.ps1 -Arch x64
+# The version comes from Directory.Build.props unless -Version is given.
 # Needs the .NET 10 SDK and Inno Setup 6.3 or newer.
 #
 # Optional code signing: set WINDOWS_CERTIFICATE (a .pfx file as Base64) and WINDOWS_CERTIFICATE_PASSWORD.
-param([ValidateSet('x64', 'arm64')][string]$Arch = 'x64', [string]$Output = "$PSScriptRoot/out")
+param([ValidateSet('x64', 'arm64')][string]$Arch = 'x64', [string]$Version, [string]$Output = "$PSScriptRoot/out")
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 
-[xml]$props = Get-Content "$PSScriptRoot/Directory.Build.props"
-$version = "$($props.Project.PropertyGroup.Version)".Trim()
+if (-not $Version) { [xml]$props = Get-Content "$PSScriptRoot/Directory.Build.props"; $Version = "$($props.Project.PropertyGroup.Version)".Trim() }
+if ($Version -notmatch '^\d+\.\d+\.\d+$') { throw 'Write the version as three numbers.' }
 $app = "$Output/app-$Arch"
 if (Test-Path $app) { Remove-Item $app -Recurse -Force }
 
 dotnet restore "$PSScriptRoot/src/DeskMate.App" --locked-mode
 if ($LASTEXITCODE) { throw 'The packages could not be restored.' }
-dotnet publish "$PSScriptRoot/src/DeskMate.App" --no-restore -c Release -r "win-$Arch" -o $app
+dotnet publish "$PSScriptRoot/src/DeskMate.App" --no-restore -c Release -r "win-$Arch" "-p:Version=$Version" -o $app
 if ($LASTEXITCODE) { throw 'The build failed.' }
 
 # Licences of everything that is inside.
@@ -25,7 +26,7 @@ foreach ($p in 'skiasharp', 'skiasharp.nativeassets.win32', "microsoft.netcore.a
 }
 
 $iscc = (Get-Command iscc -ErrorAction SilentlyContinue).Source ?? "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
-$arguments = "/DVersion=$version", "/DArch=$Arch", "/DSource=$app", "/O$Output", '/Qp'
+$arguments = "/DVersion=$Version", "/DArch=$Arch", "/DSource=$app", "/O$Output", '/Qp'
 $pfx = $null
 try {
     if ($env:WINDOWS_CERTIFICATE) {
@@ -43,5 +44,5 @@ try {
 }
 finally { if ($pfx) { Remove-Item $pfx -Force } }
 
-$file = Get-Item "$Output/DeskMate-$version-$Arch.exe"
+$file = Get-Item "$Output/DeskMate-$Version-$Arch.exe"
 "{0}  {1:N1} MB  SHA-256 {2}" -f $file.Name, ($file.Length / 1MB), (Get-FileHash $file).Hash.ToLower()

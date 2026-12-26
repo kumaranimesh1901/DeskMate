@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { detect, macProblem } from '../src/client/platform.js';
+import { audience, detect, macProblem, windowsProblem } from '../src/client/platform.js';
 
 const cases = [
   ['mac', { platform: 'MacIntel', userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari', maxTouchPoints: 0 }],
@@ -19,3 +19,10 @@ test('warns on Intel and on an old macOS, and only then', () => {
   assert.equal(macProblem({ architecture: 'arm', platformVersion: '26.1' }, ['arm64'], '14.0'), null);
   assert.equal(macProblem({}, ['arm64'], '14.0'), null);
 });
+
+test('warns on a Windows that is too old or 32-bit, and only then', () => {
+  assert.match(windowsProblem({ platformVersion: '6.0.0' }), /too old/); assert.match(windowsProblem({ platformVersion: '0.3' }), /too old/);
+  assert.match(windowsProblem({ platformVersion: '10.0.0', bitness: '32', wow64: false }), /32-bit/);
+  for (const v of [{ platformVersion: '7.0.0', bitness: '64' }, { platformVersion: '19.0.0', bitness: '32', wow64: true }, {}]) assert.equal(windowsProblem(v), null);
+});
+test('phones and Linux see neither download first', () => assert.deepEqual(['mac', 'windows', 'linux', 'ios', 'android'].map(audience), ['mac', 'windows', 'other', 'other', 'other']));

@@ -33,7 +33,7 @@ jobs:
         if: matrix.os == 'windows-11-arm'
         run: |
           # It covers the whole desktop of a new Windows 11.
-          New-Item HKLM:\SOFTWARE\Policies\Microsoft\Windows\OOBE -Force | Set-ItemProperty -Name DisablePrivacyExperience -Value 1 -Type DWord
+          reg add HKLM\SOFTWARE\Policies\Microsoft\Windows\OOBE /v DisablePrivacyExperience /t REG_DWORD /d 1 /f
           Get-Process | Where-Object Name -Match 'WWAHost|CloudExperience|OOBE' | ForEach-Object { $_.Name; Stop-Process $_ -Force -ErrorAction SilentlyContinue }
           Start-Sleep 5; (Get-Process | Where-Object SessionId -EQ (Get-Process -Id $PID).SessionId | ForEach-Object Name | Sort-Object -Unique) -join ' '
       - name: Test the app on a real desktop
@@ -76,7 +76,7 @@ jobs:
         if: matrix.os == 'windows-11-arm'
         run: |
           # It covers the whole desktop of a new Windows 11.
-          New-Item HKLM:\SOFTWARE\Policies\Microsoft\Windows\OOBE -Force | Set-ItemProperty -Name DisablePrivacyExperience -Value 1 -Type DWord
+          reg add HKLM\SOFTWARE\Policies\Microsoft\Windows\OOBE /v DisablePrivacyExperience /t REG_DWORD /d 1 /f
           Get-Process | Where-Object Name -Match 'WWAHost|CloudExperience|OOBE' | ForEach-Object { $_.Name; Stop-Process $_ -Force -ErrorAction SilentlyContinue }
           Start-Sleep 5; (Get-Process | Where-Object SessionId -EQ (Get-Process -Id $PID).SessionId | ForEach-Object Name | Sort-Object -Unique) -join ' '
       - name: Install, use, update and remove it

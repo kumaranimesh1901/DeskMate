@@ -72,7 +72,7 @@ for (const [name, data] of [...Object.entries(client), ...copies]) {
 
 // ---- Pages ----
 const releases = await loadReleases();
-const site = { repo, url: siteUrl(), assets, releases, defaults: config.defaults, privacyDate: config.privacyDate };
+const site = { repo, url: siteUrl(), assets, releases, defaults: config.defaults, privacyDate: config.privacyDate, termsDate: config.termsDate };
 const slot = (name) => slots[name](releases, repo, config.defaults);
 const listed = [];
 for (const f of (await readdir(join(here, 'src/pages'))).sort()) {

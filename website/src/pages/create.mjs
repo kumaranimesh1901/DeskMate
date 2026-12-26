@@ -23,7 +23,7 @@ export const body = () => `
 <ol class="how"><li><h3>Choose a photo</h3><p>JPG, PNG or WEBP. One person with a clearly visible face works best.</p></li>
 <li><h3>Check the look</h3><p>DeskMate reads hair, skin and clothing colours. You correct what it got wrong.</p></li>
 <li><h3>Watch it move</h3><p>It builds 20 animations. Play them, change the look or generate again.</p></li>
-<li><h3>Save</h3><p>Give your character a name. It joins the others on your Mac.</p></li></ol></div>
+<li><h3>Save</h3><p>Give your character a name. It joins the others on your computer.</p></li></ol></div>
 <div class="split top"><div><h2>A cartoon, not a copy</h2><p class="soft">The character gets the person’s colours, hairstyle and type of clothes. It does not copy the face. All its animations come from DeskMate’s own wardrobe, so nothing flickers or changes between them.</p></div>
-<div><h2>Your photo stays with you</h2><p class="soft">Photos are read on your Mac with Apple’s Vision framework. Two optional online services can add detail. They are off until you turn them on, and need your own API key. <a href="/docs/#services">How the services work</a></p></div></div>
+<div><h2>Your photo stays with you</h2><p class="soft">Photos are read on your own computer, with the face detection that macOS and Windows bring along. Two optional online services can add detail. They are off until you turn them on, and need your own API key. <a href="/docs/#services">How the services work</a></p></div></div>
 </div><section class="tight"></section>`;

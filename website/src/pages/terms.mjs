@@ -1,0 +1,10 @@
+export const page = { path: '/terms/', title: 'Terms of Service', description: 'The terms for using the DeskMate app and this website, in plain words.' };
+export const body = ({ site }) => `<div class="page-head"><div class="wrap"><h1>Terms of Service</h1><p class="lead">Short, and meant to be read.</p></div></div>
+<section class="tight"><div class="wrap"><div class="prose solo"><p>Last updated: ${site.termsDate}</p>
+<h2>Using DeskMate</h2><p>DeskMate is free. You may install and use it on as many of your own computers as you like, at home and at work. By using the app or this website you accept these terms.</p>
+<p>The app, its characters, artwork and sounds belong to their author. Please don’t sell them, offer changed copies as DeskMate, or pass the app on from other places than this website and its GitHub releases. People should be able to rely on what they download.</p>
+<h2>Characters from photos</h2><p>You are responsible for the photos you use. Only use photos you are allowed to use, and photos of other people only with their permission. Don’t use DeskMate to harass, deceive or demean anybody. The characters you make are yours.</p>
+<h2>Optional online services</h2><p>If you connect a service with your own API key, you use it under that provider’s terms and at your own cost.</p>
+<h2>No warranty</h2><p>DeskMate is a free project and is provided as it is. It is made with care and tested, but there is no guarantee that it works without errors, fits a particular purpose or stays available. As far as the law allows, the author is not liable for damage that comes from using it. Rights that the law gives you as a consumer, and liability that the law does not allow to exclude, stay as they are.</p>
+<h2>Changes and contact</h2><p>If these terms change, the new version is published here with a new date.${site.repo ? ` Questions can be asked on <a href="https://github.com/${site.repo}/issues" rel="noopener">GitHub</a>. Posts there are public.` : ''}</p>
+</div></div></section><section class="tight"></section>`;

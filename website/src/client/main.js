@@ -1,4 +1,4 @@
-import { detect, macProblem } from './platform.js';
+import { detect, macProblem, windowsProblem } from './platform.js';
 import { normalize, slots } from './releases.js';
 import { mountSprites, sprites, calm } from './sprites.js';
 
@@ -8,13 +8,21 @@ const $$ = (q, r = document) => [...r.querySelectorAll(q)];
 // Platform. os.js set this before the first paint; here it is only read.
 const os = root.dataset.os ?? detect(navigator);
 
-async function checkMac() {
-  const box = document.querySelector('.mac-warning');
-  if (!box || os !== 'mac' || !navigator.userAgentData?.getHighEntropyValues) return;
-  const v = await navigator.userAgentData.getHighEntropyValues(['architecture', 'platformVersion']).catch(() => null);
-  const problem = v && macProblem(v, box.dataset.archs.split(' '), box.dataset.min);
+async function checkComputer() {
+  const box = document.querySelector(`[data-check="${os}"]`);
+  if (!box || !navigator.userAgentData?.getHighEntropyValues) return;
+  const v = await navigator.userAgentData.getHighEntropyValues(['architecture', 'platformVersion', 'bitness', 'wow64']).catch(() => null);
+  const problem = v && (os === 'mac' ? macProblem(v, box.dataset.archs.split(' '), box.dataset.min) : windowsProblem(v));
   if (problem) { box.textContent = problem; box.hidden = false; }
+  // The right installer stands out.
+  if (os === 'windows' && v?.architecture === 'arm' && document.querySelector('[data-arch=arm64]')) $$('[data-arch]').forEach((b) => b.classList.toggle('primary', b.dataset.arch === 'arm64'));
 }
+
+// People can also choose the system themselves, for example to download on one computer for another.
+const choices = $$('[data-choose]');
+const show = (system) => { root.dataset.show = system; choices.forEach((b) => b.setAttribute('aria-pressed', b.dataset.choose === system)); };
+choices.forEach((b) => b.addEventListener('click', () => show(b.dataset.choose)));
+if (choices.length) show(root.dataset.show);
 
 // Releases: the HTML already has the release known at build time. Ask GitHub if there is a newer one.
 async function refreshReleases() {
@@ -86,4 +94,4 @@ if (el) {
 const form = document.querySelector('#creator');
 if (form) (await import('./creator.js')).mountCreator(form);
 
-refreshReleases().catch(() => {}).then(checkMac);
+refreshReleases().catch(() => {}).then(checkComputer);
