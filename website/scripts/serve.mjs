@@ -16,4 +16,4 @@ createServer(async (req, res) => {
   for (const r of rules) if (r.match.test(path)) r.headers.forEach(([k, v]) => { if (k !== 'Strict-Transport-Security') res.setHeader(k, v.replace('; upgrade-insecure-requests', '')); });
   try { const data = await readFile(join(dist, file)); res.setHeader('Content-Type', types[extname(file)] ?? 'application/octet-stream'); res.end(data); }
   catch { res.statusCode = 404; res.setHeader('Content-Type', types['.html']); res.end(await readFile(join(dist, '404.html'))); }
-}).listen(port, () => console.log(`http://localhost:${port}`));
+}).listen(port, '127.0.0.1', () => console.log(`http://localhost:${port}`));

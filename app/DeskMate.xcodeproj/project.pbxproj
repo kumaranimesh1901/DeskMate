@@ -35,6 +35,7 @@
 		8C5AB631241E7D13444D87EC /* SystemServices.swift in Sources */ = {isa = PBXBuildFile; fileRef = 718E07F4FAD2298BD79479AF /* SystemServices.swift */; };
 		91FF80D996CF9AE3F90DFD58 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70C284BCBC95F6B2B2D6505D /* SettingsView.swift */; };
 		9DCB023DBB5D494674E3EB94 /* ScreenManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE3D869198F3AFC324844151 /* ScreenManager.swift */; };
+		C0DE5EC0000000000000A001 /* container-migration.plist in Resources */ = {isa = PBXBuildFile; fileRef = C0DE5EC0000000000000A002 /* container-migration.plist */; };
 		A03F79BA854060343FAE5E99 /* AppIcon.icns in Resources */ = {isa = PBXBuildFile; fileRef = 3CB2F56E2A973FE6CBE9A856 /* AppIcon.icns */; };
 		AF75869879EDD234B69BEE9B /* CreationModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4069C7C4AE5C07709360753 /* CreationModel.swift */; };
 		B4AA7584F23FD28A7B1DABFE /* Characters in Resources */ = {isa = PBXBuildFile; fileRef = 298C854F6F173738FDA25245 /* Characters */; };
@@ -74,6 +75,8 @@
 		5A277E0006A627E408EEFB91 /* CharacterGalleryView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CharacterGalleryView.swift; sourceTree = "<group>"; };
 		626D4BA0C19A1DB33C0D0A51 /* DeskMate.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DeskMate.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		62F4EE06BA119E935D43A671 /* DeskMateMain.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DeskMateMain.swift; sourceTree = "<group>"; };
+		C0DE5EC0000000000000A002 /* container-migration.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "container-migration.plist"; sourceTree = "<group>"; };
+		C0DE5EC0000000000000A003 /* DeskMate.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = DeskMate.entitlements; sourceTree = "<group>"; };
 		68D05BA7DB80A5A160994607 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		70C284BCBC95F6B2B2D6505D /* SettingsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		718E07F4FAD2298BD79479AF /* SystemServices.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SystemServices.swift; sourceTree = "<group>"; };
@@ -200,6 +203,8 @@
 			isa = PBXGroup;
 			children = (
 				68D05BA7DB80A5A160994607 /* Info.plist */,
+				C0DE5EC0000000000000A003 /* DeskMate.entitlements */,
+				C0DE5EC0000000000000A002 /* container-migration.plist */,
 				3CB2F56E2A973FE6CBE9A856 /* AppIcon.icns */,
 			);
 			name = Config;
@@ -308,6 +313,7 @@
 				1863C718BFCBBC53EEC9E8C7 /* Wardrobe in Resources */,
 				CD277ACA6AEC7D123279090E /* Sounds in Resources */,
 				A03F79BA854060343FAE5E99 /* AppIcon.icns in Resources */,
+				C0DE5EC0000000000000A001 /* container-migration.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -382,6 +388,7 @@
 				ARCHS = arm64;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/DeskMate.entitlements;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
@@ -479,6 +486,7 @@
 				ARCHS = arm64;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Config/DeskMate.entitlements;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;

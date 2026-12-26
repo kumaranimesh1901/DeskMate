@@ -6,6 +6,7 @@ struct SettingsView: View {
     @Environment(AppModel.self) private var model
     @State private var launchAtLogin = LoginItem.isOn
     @State private var needsApproval = LoginItem.needsApproval
+    @State private var isDeleting = false
 
     var body: some View {
         @Bindable var model = model
@@ -45,15 +46,25 @@ struct SettingsView: View {
                     Text("Adds a painted portrait to the review step. Your photo is sent to the address below. Animations always come from DeskMate's own wardrobe.")
                 }
                 if model.settings.usePortraitGeneration {
-                    KeyField(title: "Image API key", name: .portrait)
                     TextField("Address", text: $model.settings.portraitBaseURL)
+                    if let name = SecretName.portrait(for: model.settings.portraitBaseURL) {
+                        KeyField(title: "Image API key", name: name).id(name)
+                    } else {
+                        Text(GenerationError.insecureEndpoint.localizedDescription).foregroundStyle(.orange)
+                    }
                     TextField("Model", text: $model.settings.portraitModel)
                 }
             } header: { Text("Character creation") } footer: {
-                Text("API keys are stored in your Keychain.").font(.caption).foregroundStyle(.secondary)
+                Text("API keys are stored in your Keychain. A key is only sent to the address it was entered for. DeskMate asks before it sends a photo.").font(.caption).foregroundStyle(.secondary)
+            }
+            Section("Your data") {
+                Button("Delete All My Data…", role: .destructive) { isDeleting = true }
             }
         }
         .formStyle(.grouped)
+        .confirmationDialog("Delete all your DeskMate data?", isPresented: $isDeleting) {
+            Button("Delete Everything", role: .destructive) { model.deleteEverything() }
+        } message: { Text("This removes the characters you made, your settings and your API keys from this Mac. It cannot be undone.") }
         .onAppear(perform: refreshLogin)
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in refreshLogin() }
     }

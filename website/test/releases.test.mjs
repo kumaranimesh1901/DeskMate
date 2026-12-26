@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { compareVersions, downloadPanel, heroMeta, installSteps, normalize, notesHTML, previous } from '../src/client/releases.js';
+import { compareVersions, downloadPanel, heroMeta, installSteps, normalize, notesHTML, previous, slots } from '../src/client/releases.js';
 
 const repo = 'someone/DeskMate', sha = 'a'.repeat(64), d = { minimumMacOS: '14.0', architectures: ['arm64'] };
 const release = (v, o = {}, asset = {}) => ({
@@ -36,6 +36,17 @@ test('Open Anyway is explained only when it is needed', () => {
 });
 test('release notes cannot inject HTML', () => {
   assert.equal(notesHTML('# A\n- **b** <img src=x onerror=y>'), '<h4>A</h4><ul><li><strong>b</strong> &lt;img src=x onerror=y&gt;</li></ul>');
+});
+test('versions before the last security fix are listed without a download', () => {
+  const html = previous(normalize([release('1.0.0'), release('1.0.1'), release('1.1.0')], repo), '1.0.1');
+  assert.doesNotMatch(html, /href="[^"]*DeskMate-1\.0\.0\.dmg/); assert.match(html, /no longer offered/); assert.match(html, /href="[^"]*DeskMate-1\.0\.1\.dmg/);
+});
+test('no field of a release can inject HTML', () => {
+  const x = '"><img src=x onerror=y>', evil = release(`1.0.0${x}`, { body: `${x}\n<!-- deskmate-release ${JSON.stringify({ minimumMacOS: x, architectures: [x], sha256: x })} -->` },
+    { name: `${x}.dmg`, browser_download_url: `https://github.com/${repo}/releases/download/v1/${x}.dmg`, digest: x });
+  const list = normalize([evil, evil], repo);
+  assert.equal(list.length, 2);
+  for (const [name, slot] of Object.entries(slots)) assert.doesNotMatch(slot(list, repo, d), /<img/, name);
 });
 test('previous releases leave out the latest', () => {
   const html = previous(normalize([release('1.0.0'), release('1.1.0')], repo));

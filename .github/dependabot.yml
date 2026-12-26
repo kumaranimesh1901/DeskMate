@@ -1,0 +1,7 @@
+# The app and the website have no third-party packages. Only the GitHub Actions need updates.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }

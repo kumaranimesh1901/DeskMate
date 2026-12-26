@@ -58,6 +58,7 @@ final class AppModel {
         if active == nil, let first = characters.first { settings.activeCharacterID = first.id }
         // A hidden or paused character after a restart looks like a broken app.
         settings.hidden = false; settings.paused = false
+        CharacterGenerationService.clearDrafts(in: AppPaths.drafts)
         if characters.isEmpty { message = "The character files are missing from the app. Download DeskMate again." }
     }
 
@@ -102,6 +103,19 @@ final class AppModel {
         } catch { message = "\(c.name) could not be deleted. \(error.localizedDescription)" }
     }
 
+    /// Photo characters, settings and API keys. The built-in characters stay.
+    func deleteEverything() {
+        creation.reset()
+        CharacterGenerationService.clearDrafts(in: AppPaths.drafts)
+        settings = AppSettings()
+        do {
+            try library.deleteAll()
+            characters.removeAll { $0.kind == .custom }
+            try secrets.removeAll()
+            message = "Your characters, settings and API keys were deleted from this Mac."
+        } catch { message = "Not everything could be deleted. \(error.localizedDescription)" }
+    }
+
     // MARK: Actions
 
     func perform(_ a: Activity) {
@@ -139,6 +153,8 @@ enum AppPaths {
     static var support: URL {
         FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("DeskMate", isDirectory: true)
     }
+    /// Characters that have not been saved yet.
+    static var drafts: URL { FileManager.default.temporaryDirectory.appendingPathComponent("DeskMate", isDirectory: true) }
     static var resources: URL { Bundle.main.resourceURL ?? Bundle.main.bundleURL }
     static func builtIn(_ id: String) -> URL { resources.appendingPathComponent("Characters/\(id)", isDirectory: true) }
     static var wardrobe: URL { resources.appendingPathComponent("Wardrobe", isDirectory: true) }

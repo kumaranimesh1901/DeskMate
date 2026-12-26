@@ -77,7 +77,7 @@ final class CreationTests: XCTestCase {
         XCTAssertThrowsError(try ClaudeAppearanceService.parse(Data(#"{"stop_reason":"max_tokens","content":[{"type":"text","text":"{"}]}"#.utf8)))
     }
     func testFallsBackOnDeviceAndSaysSo() async throws {
-        let s = CharacterGenerationService(assets: .init(source: FakeWardrobe(), writer: FakeWriter()), claude: .init(transport: FakeTransport(401, #"{"error":{"message":"invalid x-api-key"}}"#), key: "bad", model: "m"), portrait: nil)
+        let s = CharacterGenerationService(assets: .init(source: FakeWardrobe(), writer: FakeWriter()), claude: .init(transport: FakeTransport(401, #"{"error":{"message":"invalid x-api-key"}}"#), key: "bad", model: "m"), portrait: nil, mayUpload: { _ in true })
         let r = try await s.read(jpeg: Data()) { PhotoReading(appearance: .placeholder, source: .onDevice, notes: []) }
         XCTAssertEqual(r.source, .onDevice); XCTAssertTrue(r.notes[0].contains("invalid x-api-key"))
     }
@@ -92,7 +92,7 @@ final class CreationTests: XCTestCase {
 
     func testDraftSaveRenameDelete() async throws {
         let portrait = PortraitService(transport: FakeTransport(500, "{}"), key: "k", model: "m", baseURL: "https://x.test/v1")
-        let s = CharacterGenerationService(assets: .init(source: FakeWardrobe(), writer: FakeWriter()), claude: nil, portrait: portrait)
+        let s = CharacterGenerationService(assets: .init(source: FakeWardrobe(), writer: FakeWriter()), claude: nil, portrait: portrait, mayUpload: { _ in true })
         let d = try await s.generate(.placeholder, jpeg: Data([1]), workFolder: dir) { _, _ in }
         XCTAssertFalse(d.hasPortrait); XCTAssertEqual(d.warnings.count, 1); XCTAssertEqual(Set(d.clips.keys), ["idle", "walk"])
         let store = CharacterStorage(root: dir.appendingPathComponent("lib")); var c = try store.save(d, name: "  Asha ")
@@ -103,7 +103,7 @@ final class CreationTests: XCTestCase {
         try store.delete(c); XCTAssertFalse(FileManager.default.fileExists(atPath: store.folder(for: c.id).path))
     }
     func testFailedClipLeavesNothingBehind() async throws {
-        let s = CharacterGenerationService(assets: .init(source: FakeWardrobe(broken: "walk"), writer: FakeWriter()), claude: nil, portrait: nil)
+        let s = CharacterGenerationService(assets: .init(source: FakeWardrobe(broken: "walk"), writer: FakeWriter()), claude: nil, portrait: nil, mayUpload: { _ in true })
         do { _ = try await s.generate(.placeholder, jpeg: nil, workFolder: dir) { _, _ in }; XCTFail("should fail") } catch { XCTAssertEqual(error as? GenerationError, .missingAsset("walk")) }
         XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: dir.path), [])
     }
