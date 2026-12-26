@@ -1,6 +1,6 @@
 # DeskMate
 
-Small animated characters that live on your Mac desktop. For Apple Silicon Macs with macOS 14 or later.
+Small animated characters that live on your Mac desktop. For Apple Silicon Macs with macOS 14 or later. Download it from **[deskmate-c9r.pages.dev](https://deskmate-c9r.pages.dev)**.
 
 | Folder | What it is |
 |---|---|

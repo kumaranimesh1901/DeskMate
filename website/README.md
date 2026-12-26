@@ -8,6 +8,8 @@ npm run dev      # builds, then shows it at http://localhost:8788
 
 There is nothing to install. The sprite sheets come from `../app/Resources` during the build.
 
+Live at <https://deskmate-c9r.pages.dev>.
+
 ## Hosting on Cloudflare Pages
 
 | Setting | Value |
