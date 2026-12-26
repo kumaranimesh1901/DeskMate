@@ -19,6 +19,12 @@ jobs:
         run: |
           xcodebuild -project DeskMate.xcodeproj -scheme DeskMate -configuration Release -destination 'generic/platform=macOS' -derivedDataPath build ARCHS=arm64 CODE_SIGN_IDENTITY=- build > xcodebuild.log || { grep -E 'error:|BUILD' xcodebuild.log; exit 1; }
           Scripts/package.sh build/Build/Products/Release/DeskMate.app
+      - name: The security check notices a missing sandbox
+        working-directory: app
+        run: |
+          cp -R build/Build/Products/Release/DeskMate.app "$RUNNER_TEMP/Open.app"
+          codesign --force --sign - "$RUNNER_TEMP/Open.app"
+          if Scripts/security-check.sh "$RUNNER_TEMP/Open.app"; then echo "::error::It passed without a sandbox."; exit 1; fi
       - name: Try to break out of the sandbox
         working-directory: app
         timeout-minutes: 5
