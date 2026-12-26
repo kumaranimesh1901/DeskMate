@@ -1,0 +1,616 @@
+{
+  "builtIn" : [
+    {
+      "accentHex" : "FF7A45",
+      "clips" : {
+
+      },
+      "height" : 118,
+      "id" : "kai",
+      "kind" : "builtIn",
+      "locomotion" : {
+        "run" : 142,
+        "walk" : 47
+      },
+      "name" : "Kai",
+      "personality" : {
+        "likes" : {
+          "dance" : 1.2,
+          "eat" : 0.8,
+          "game" : 2.6,
+          "jump" : 0.2,
+          "lookAround" : 1,
+          "perch" : 1.8,
+          "sit" : 1.8,
+          "sleep" : 1.5,
+          "stroll" : 1.6,
+          "wave" : 0.3,
+          "work" : 0.4
+        },
+        "lines" : {
+          "annoyed" : [
+            "Warn me next time.",
+            "Rude."
+          ],
+          "chat" : [
+            "Hey! What are you working on?",
+            "That tab has been open a while.",
+            "No rush.",
+            "This desktop is comfy.",
+            "Let's take a break!"
+          ],
+          "cursor" : [
+            "Nice cursor.",
+            "I see you."
+          ],
+          "dance" : [
+            "Okay, this one's good.",
+            "Don't film this."
+          ],
+          "dragged" : [
+            "Whoa, okay.",
+            "Where are we going?"
+          ],
+          "dropped" : [
+            "Ow. Gentle.",
+            "Smooth landing. Not."
+          ],
+          "eat" : [
+            "Snack break."
+          ],
+          "favourite" : [
+            "Last round. Promise.",
+            "Boss fight. Shh."
+          ],
+          "fell" : [
+            "Ow. My seat.",
+            "I was sitting there."
+          ],
+          "greeting" : [
+            "Yo.",
+            "Hey. What are we doing?"
+          ],
+          "poked" : [
+            "Hm?",
+            "I'm right here.",
+            "Yeah?"
+          ],
+          "sleepy" : [
+            "I'm getting sleepy...",
+            "Five minutes. Maybe fifty."
+          ],
+          "work" : [
+            "Fine. One bug."
+          ]
+        },
+        "pace" : 0.9,
+        "patience" : 1.3,
+        "summary" : "Relaxed. Would rather be gaming.",
+        "talkativeness" : 0.8
+      },
+      "postures" : {
+
+      },
+      "sheetExtension" : "webp",
+      "tagline" : "Hoodie up, headphones on"
+    },
+    {
+      "accentHex" : "FF6F9F",
+      "clips" : {
+
+      },
+      "height" : 118,
+      "id" : "mika",
+      "kind" : "builtIn",
+      "locomotion" : {
+        "run" : 142,
+        "walk" : 47
+      },
+      "name" : "Mika",
+      "personality" : {
+        "likes" : {
+          "dance" : 2.4,
+          "eat" : 0.8,
+          "jump" : 0.8,
+          "lookAround" : 1.2,
+          "perch" : 1,
+          "run" : 0.4,
+          "sing" : 0.8,
+          "sit" : 0.9,
+          "sleep" : 0.6,
+          "stroll" : 2.6,
+          "wave" : 2,
+          "work" : 0.5
+        },
+        "lines" : {
+          "annoyed" : [
+            "Hey! I was sitting there!",
+            "Hmph."
+          ],
+          "chat" : [
+            "Hey! What are you working on?",
+            "You're doing great!",
+            "Drink some water, okay?",
+            "That looks interesting!",
+            "Let's take a break!"
+          ],
+          "cursor" : [
+            "Ooh, what's that?",
+            "Come closer!"
+          ],
+          "dance" : [
+            "Time to dance!",
+            "Dance with me!"
+          ],
+          "dragged" : [
+            "Wheee!",
+            "Higher!"
+          ],
+          "dropped" : [
+            "Oof! I'm okay!",
+            "Hey! Put me down softly!"
+          ],
+          "eat" : [
+            "Mmm! Want some?"
+          ],
+          "favourite" : [
+            "La la la!"
+          ],
+          "fell" : [
+            "Ouch! Who took my window?"
+          ],
+          "greeting" : [
+            "Hello!",
+            "Hi hi! You're back!"
+          ],
+          "poked" : [
+            "Hee!",
+            "That tickles!",
+            "Hi!"
+          ],
+          "sleepy" : [
+            "Just a tiny nap...",
+            "Wake me if it's fun."
+          ],
+          "work" : [
+            "Teamwork!"
+          ]
+        },
+        "pace" : 1.05,
+        "patience" : 0.8,
+        "summary" : "Cheerful. Waves at everything.",
+        "talkativeness" : 1.4
+      },
+      "postures" : {
+
+      },
+      "sheetExtension" : "webp",
+      "tagline" : "Always happy to see you"
+    },
+    {
+      "accentHex" : "6F86C9",
+      "clips" : {
+
+      },
+      "height" : 118,
+      "id" : "ren",
+      "kind" : "builtIn",
+      "locomotion" : {
+        "run" : 142,
+        "walk" : 47
+      },
+      "name" : "Ren",
+      "personality" : {
+        "likes" : {
+          "dance" : 0.15,
+          "eat" : 0.5,
+          "lookAround" : 1.2,
+          "perch" : 1.6,
+          "read" : 3,
+          "sit" : 1.6,
+          "sleep" : 0.7,
+          "stroll" : 1.3,
+          "wave" : 0.2,
+          "work" : 2.2
+        },
+        "lines" : {
+          "annoyed" : [
+            "A warning would be polite.",
+            "Noted."
+          ],
+          "chat" : [
+            "Take your time.",
+            "That looks interesting!",
+            "One thing at a time.",
+            "You have a lot of windows open."
+          ],
+          "cursor" : [
+            "I'm watching."
+          ],
+          "dance" : [
+            "...This stays between us."
+          ],
+          "dragged" : [
+            "This is undignified.",
+            "Please put me down."
+          ],
+          "dropped" : [
+            "I asked politely.",
+            "Ow."
+          ],
+          "eat" : [
+            "A short break."
+          ],
+          "favourite" : [
+            "Just one more chapter.",
+            "This part is good."
+          ],
+          "fell" : [
+            "...I see.",
+            "That was a good window."
+          ],
+          "greeting" : [
+            "Good to see you.",
+            "Hello."
+          ],
+          "poked" : [
+            "Yes?",
+            "Can I help?"
+          ],
+          "sleepy" : [
+            "I'll rest my eyes."
+          ],
+          "work" : [
+            "Let's focus.",
+            "Quiet, please."
+          ]
+        },
+        "pace" : 0.88,
+        "patience" : 1.5,
+        "summary" : "Calm. Enjoys a good book and a tidy desktop.",
+        "talkativeness" : 0.6
+      },
+      "postures" : {
+
+      },
+      "sheetExtension" : "webp",
+      "tagline" : "Quiet, sharp, mostly reading"
+    },
+    {
+      "accentHex" : "B79CF2",
+      "clips" : {
+
+      },
+      "height" : 118,
+      "id" : "luna",
+      "kind" : "builtIn",
+      "locomotion" : {
+        "run" : 142,
+        "walk" : 47
+      },
+      "name" : "Luna",
+      "personality" : {
+        "likes" : {
+          "dance" : 1.6,
+          "eat" : 0.9,
+          "jump" : 2.2,
+          "lookAround" : 0.8,
+          "perch" : 0.9,
+          "run" : 1.2,
+          "sing" : 2.8,
+          "sit" : 0.6,
+          "sleep" : 1.4,
+          "stroll" : 1.8,
+          "wave" : 0.9,
+          "work" : 0.15
+        },
+        "lines" : {
+          "annoyed" : [
+            "That was my stage!",
+            "Not funny!"
+          ],
+          "chat" : [
+            "Let's do something fun!",
+            "Bored! Bored!",
+            "Pick a song, any song!",
+            "That looks interesting!"
+          ],
+          "cursor" : [
+            "Catch it!",
+            "Come here, arrow!"
+          ],
+          "dance" : [
+            "Time to dance!",
+            "And spin!"
+          ],
+          "dragged" : [
+            "I'm flying!",
+            "Faster!"
+          ],
+          "dropped" : [
+            "You dropped me!",
+            "Owie! Again!"
+          ],
+          "eat" : [
+            "Snaaack!"
+          ],
+          "favourite" : [
+            "This one's for you!",
+            "Encore!"
+          ],
+          "fell" : [
+            "Waaah!",
+            "Owie!"
+          ],
+          "greeting" : [
+            "Luna is here!",
+            "Hello! Did you miss me?"
+          ],
+          "poked" : [
+            "Boop!",
+            "Again! Again!"
+          ],
+          "sleepy" : [
+            "Battery... low...",
+            "I'm getting sleepy..."
+          ],
+          "work" : [
+            "Typing very fast!"
+          ]
+        },
+        "pace" : 1.18,
+        "patience" : 0.6,
+        "summary" : "Energetic, until she suddenly is not.",
+        "talkativeness" : 1.3
+      },
+      "postures" : {
+
+      },
+      "sheetExtension" : "webp",
+      "tagline" : "Small idol, big energy"
+    },
+    {
+      "accentHex" : "C9803F",
+      "clips" : {
+
+      },
+      "height" : 78,
+      "id" : "bolt",
+      "kind" : "builtIn",
+      "locomotion" : {
+        "run" : 98,
+        "walk" : 36
+      },
+      "name" : "Bolt",
+      "personality" : {
+        "likes" : {
+          "dance" : 0.4,
+          "eat" : 1,
+          "game" : 1,
+          "jump" : 0.9,
+          "lookAround" : 1,
+          "perch" : 0.8,
+          "play" : 2.6,
+          "run" : 2.6,
+          "sit" : 1,
+          "sleep" : 1.8,
+          "stroll" : 2,
+          "wave" : 0.4,
+          "work" : 0.1
+        },
+        "lines" : {
+          "annoyed" : [
+            "Grrr. Bad window."
+          ],
+          "chat" : [
+            "Woof?",
+            "Walk? Walk!",
+            "*tail wag*"
+          ],
+          "cursor" : [
+            "Get the arrow!",
+            "*stares*"
+          ],
+          "dance" : [
+            "Look! Two legs!"
+          ],
+          "dragged" : [
+            "Awoo?"
+          ],
+          "dropped" : [
+            "Yelp!"
+          ],
+          "eat" : [
+            "Om nom nom."
+          ],
+          "favourite" : [
+            "Ball! Ball! Ball!"
+          ],
+          "fell" : [
+            "Yelp!"
+          ],
+          "greeting" : [
+            "Woof!",
+            "You're home!"
+          ],
+          "poked" : [
+            "Arf!",
+            "*happy wiggle*"
+          ],
+          "sleepy" : [
+            "*yawn*",
+            "zzz... squirrel..."
+          ],
+          "work" : [
+            "I am helping."
+          ]
+        },
+        "pace" : 1.1,
+        "patience" : 0.7,
+        "summary" : "Playful. Chases cursors and naps.",
+        "talkativeness" : 0.7
+      },
+      "postures" : {
+        "eat" : "standing",
+        "game" : "lying"
+      },
+      "sheetExtension" : "webp",
+      "tagline" : "Good dog. Best dog."
+    },
+    {
+      "accentHex" : "3D8BFF",
+      "clips" : {
+
+      },
+      "height" : 98,
+      "id" : "nyx",
+      "kind" : "builtIn",
+      "locomotion" : {
+        "run" : 135,
+        "walk" : 58
+      },
+      "name" : "Nyx",
+      "personality" : {
+        "likes" : {
+          "dance" : 1.8,
+          "eat" : 0.6,
+          "float" : 2.8,
+          "game" : 0.6,
+          "jump" : 0.4,
+          "lookAround" : 2.4,
+          "perch" : 0.9,
+          "run" : 0.6,
+          "sit" : 0.5,
+          "sleep" : 0.7,
+          "stroll" : 2,
+          "wave" : 0.8,
+          "work" : 1
+        },
+        "lines" : {
+          "annoyed" : [
+            "Window not found.",
+            "Filing a bug report."
+          ],
+          "chat" : [
+            "Hey! What are you working on?",
+            "All systems cosy.",
+            "I counted your icons.",
+            "That looks interesting!"
+          ],
+          "cursor" : [
+            "Tracking...",
+            "Hello, cursor!"
+          ],
+          "dance" : [
+            "Time to dance!",
+            "Dance.exe"
+          ],
+          "dragged" : [
+            "Altitude rising!"
+          ],
+          "dropped" : [
+            "Altitude lost!"
+          ],
+          "eat" : [
+            "Charging. Delicious."
+          ],
+          "favourite" : [
+            "Wheee!"
+          ],
+          "fell" : [
+            "Gravity error!"
+          ],
+          "greeting" : [
+            "Hello, human!",
+            "Nyx online."
+          ],
+          "poked" : [
+            "Boop received.",
+            "Input detected!"
+          ],
+          "sleepy" : [
+            "Entering sleep mode...",
+            "Low power."
+          ],
+          "work" : [
+            "Beep boop. Working."
+          ]
+        },
+        "pace" : 1,
+        "patience" : 0.9,
+        "summary" : "Curious. Very interested in your cursor.",
+        "talkativeness" : 0.9
+      },
+      "postures" : {
+
+      },
+      "sheetExtension" : "webp",
+      "tagline" : "Friendly little hover-bot"
+    }
+  ],
+  "customLocomotion" : {
+    "run" : 142,
+    "walk" : 47
+  },
+  "customPersonality" : {
+    "likes" : {
+      "dance" : 1.2,
+      "eat" : 0.8,
+      "jump" : 0.5,
+      "lookAround" : 1.2,
+      "perch" : 1.2,
+      "run" : 0.3,
+      "sit" : 1.2,
+      "sleep" : 0.9,
+      "stroll" : 2,
+      "wave" : 0.8,
+      "work" : 1
+    },
+    "lines" : {
+      "annoyed" : [
+        "I was sitting there!"
+      ],
+      "chat" : [
+        "Hey! What are you working on?",
+        "Let's take a break!",
+        "That looks interesting!"
+      ],
+      "cursor" : [
+        "I see you."
+      ],
+      "dance" : [
+        "Time to dance!"
+      ],
+      "dragged" : [
+        "Whoa!"
+      ],
+      "dropped" : [
+        "Ouch! Careful!"
+      ],
+      "eat" : [
+        "Snack time."
+      ],
+      "fell" : [
+        "Ouch!"
+      ],
+      "greeting" : [
+        "Hello!",
+        "It's me!"
+      ],
+      "poked" : [
+        "Hey!",
+        "Hi there."
+      ],
+      "sleepy" : [
+        "I'm getting sleepy..."
+      ],
+      "work" : [
+        "Let's get this done."
+      ]
+    },
+    "pace" : 1,
+    "patience" : 1,
+    "summary" : "Balanced. A bit of everything.",
+    "talkativeness" : 1
+  }
+}
